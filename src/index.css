@@ -1,0 +1,345 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-cyber-darker text-white font-mono overflow-x-hidden;
+  margin: 0;
+  padding: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cyber-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-blue rounded-full;
+  border: 1px solid rgba(0, 255, 255, 0.5);
+}
+
+@layer components {
+  .neon-text {
+    @apply text-cyber-blue;
+    text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF;
+    animation: neonPulse 2s ease-in-out infinite alternate;
+  }
+  
+  .neon-border {
+    @apply border border-cyber-blue;
+    box-shadow: 0 0 5px #00FFFF, inset 0 0 5px #00FFFF;
+    animation: borderGlow 1.5s ease-in-out infinite alternate;
+  }
+
+  .neon-magenta {
+    @apply text-cyber-magenta;
+    text-shadow: 0 0 5px #FF00FF, 0 0 10px #FF00FF;
+    animation: magentaPulse 2.2s ease-in-out infinite alternate;
+  }
+
+  .neon-yellow {
+    @apply text-cyber-yellow;
+    text-shadow: 0 0 5px #FFD300, 0 0 10px #FFD300;
+    animation: yellowPulse 1.8s ease-in-out infinite alternate;
+  }
+
+  .neon-purple {
+    @apply text-cyber-purple;
+    text-shadow: 0 0 5px #9900FF, 0 0 10px #9900FF;
+    animation: purplePulse 2.5s ease-in-out infinite alternate;
+  }
+
+  .holo-panel {
+    @apply bg-cyber-dark/50 backdrop-blur-md rounded-md border border-cyber-blue/30 p-6;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    animation: holoPanelGlow 3s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .holo-panel::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 0%,
+      rgba(0, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    animation: holoPanelShimmer 6s linear infinite;
+    pointer-events: none;
+  }
+
+  .scan-lines {
+    @apply after:content-[''] after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-scan-lines after:pointer-events-none after:z-10 after:opacity-20;
+    animation: scanLineMove 8s linear infinite;
+  }
+
+  .glitch-stack {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-stack span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: glitchFloat 4s ease-in-out infinite;
+  }
+
+  .glitch-stack span:first-child {
+    position: relative;
+    animation: glitch 3s infinite;
+  }
+
+  .glitch-stack span:nth-child(2) {
+    color: #FF00FF;
+    animation: glitch 3s infinite;
+    animation-delay: .1s;
+  }
+
+  .glitch-stack span:nth-child(3) {
+    color: #00FFFF;
+    animation: glitch 3s infinite;
+    animation-delay: .2s;
+  }
+
+  .glitch-text {
+    @apply relative;
+    animation: textFloat 3s ease-in-out infinite;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    @apply content-[attr(data-text)] absolute left-0 w-full h-full;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch 3s infinite linear alternate-reverse;
+  }
+  
+  .glitch-text::before {
+    @apply text-cyber-magenta left-[2px];
+    animation: glitchBefore 3s infinite alternate-reverse;
+  }
+  
+  .glitch-text::after {
+    @apply text-cyber-blue left-[-2px];
+    animation: glitchAfter 3s infinite alternate;
+  }
+
+  .glitch-text-subtle {
+    position: relative;
+    animation: textShadowGlitch 3s infinite;
+  }
+
+  .cyber-button {
+    @apply relative overflow-hidden transition-all duration-300;
+    animation: buttonPulse 2s infinite alternate;
+  }
+
+  .cyber-button::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-cyber-blue via-cyber-magenta to-cyber-purple opacity-0 transition-opacity duration-300;
+  }
+
+  .cyber-button:hover::before {
+    @apply opacity-30;
+  }
+}
+
+@keyframes neonPulse {
+  0% { text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF; }
+  100% { text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px #00FFFF; }
+}
+
+@keyframes borderGlow {
+  0% { box-shadow: 0 0 5px #00FFFF, inset 0 0 5px #00FFFF; }
+  100% { box-shadow: 0 0 15px #00FFFF, inset 0 0 15px #00FFFF; }
+}
+
+@keyframes holoPanelGlow {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+  100% { box-shadow: 0 0 25px rgba(0, 255, 255, 0.5); }
+}
+
+@keyframes holoPanelShimmer {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+@keyframes scanLineMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes buttonPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes textFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes glitchFloat {
+  0%, 100% { transform: translate(0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(1px, -1px); }
+}
+
+@keyframes glitchBefore {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  50% { clip: rect(15px, 9999px, 76px, 0); }
+  100% { clip: rect(42px, 9999px, 88px, 0); }
+}
+
+@keyframes glitchAfter {
+  0% { clip: rect(55px, 9999px, 30px, 0); }
+  50% { clip: rect(86px, 9999px, 39px, 0); }
+  100% { clip: rect(20px, 9999px, 78px, 0); }
+}
+
+@keyframes magentaPulse {
+  0% { text-shadow: 0 0 5px #FF00FF, 0 0 10px #FF00FF; }
+  100% { text-shadow: 0 0 10px #FF00FF, 0 0 20px #FF00FF, 0 0 30px #FF00FF; }
+}
+
+@keyframes yellowPulse {
+  0% { text-shadow: 0 0 5px #FFD300, 0 0 10px #FFD300; }
+  100% { text-shadow: 0 0 10px #FFD300, 0 0 20px #FFD300, 0 0 30px #FFD300; }
+}
+
+@keyframes purplePulse {
+  0% { text-shadow: 0 0 5px #9900FF, 0 0 10px #9900FF; }
+  100% { text-shadow: 0 0 10px #9900FF, 0 0 20px #9900FF, 0 0 30px #9900FF; }
+}
+
+@keyframes glitch {
+  0% {
+    clip: rect(31px, 9999px, 94px, 0);
+    transform: skew(0.15deg);
+  }
+  5% {
+    clip: rect(55px, 9999px, 30px, 0);
+    transform: skew(0.3deg);
+  }
+  10% {
+    clip: rect(42px, 9999px, 84px, 0);
+    transform: skew(-0.2deg);
+  }
+  15% {
+    clip: rect(86px, 9999px, 39px, 0);
+    transform: skew(0.15deg);
+  }
+  20% {
+    clip: rect(20px, 9999px, 78px, 0);
+    transform: skew(-0.3deg);
+  }
+  25% {
+    clip: rect(63px, 9999px, 26px, 0);
+    transform: skew(0.2deg);
+  }
+  30% {
+    clip: rect(15px, 9999px, 88px, 0);
+    transform: skew(-0.15deg);
+  }
+  35% {
+    clip: rect(72px, 9999px, 34px, 0);
+    transform: skew(0.3deg);
+  }
+  40% {
+    clip: rect(46px, 9999px, 92px, 0);
+    transform: skew(-0.2deg);
+  }
+  45% {
+    clip: rect(28px, 9999px, 63px, 0);
+    transform: skew(0.15deg);
+  }
+  50% {
+    clip: rect(81px, 9999px, 37px, 0);
+    transform: skew(-0.3deg);
+  }
+  55% {
+    clip: rect(35px, 9999px, 73px, 0);
+    transform: skew(0.2deg);
+  }
+  60% {
+    clip: rect(89px, 9999px, 22px, 0);
+    transform: skew(-0.15deg);
+  }
+  65% {
+    clip: rect(24px, 9999px, 95px, 0);
+    transform: skew(0.3deg);
+  }
+  70% {
+    clip: rect(67px, 9999px, 47px, 0);
+    transform: skew(-0.2deg);
+  }
+  75% {
+    clip: rect(52px, 9999px, 83px, 0);
+    transform: skew(0.15deg);
+  }
+  80% {
+    clip: rect(94px, 9999px, 15px, 0);
+    transform: skew(-0.3deg);
+  }
+  85% {
+    clip: rect(18px, 9999px, 76px, 0);
+    transform: skew(0.2deg);
+  }
+  90% {
+    clip: rect(71px, 9999px, 43px, 0);
+    transform: skew(-0.15deg);
+  }
+  95% {
+    clip: rect(37px, 9999px, 91px, 0);
+    transform: skew(0.3deg);
+  }
+  100% {
+    clip: rect(59px, 9999px, 26px, 0);
+    transform: skew(-0.2deg);
+  }
+}
+
+@keyframes textShadowGlitch {
+  0% {
+    text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                 0.025em 0.04em 0 #fffc00;
+  }
+  15% {
+    text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                 0.025em 0.04em 0 #fffc00;
+  }
+  16% {
+    text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                 -0.05em -0.05em 0 #fffc00;
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                 -0.05em -0.05em 0 #fffc00;
+  }
+  50% {
+    text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                 0 -0.04em 0 #fffc00;
+  }
+  99% {
+    text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                 0 -0.04em 0 #fffc00;
+  }
+  100% {
+    text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.04em 0 #fc00ff,
+                 -0.04em -0.025em 0 #fffc00;
+  }
+}
