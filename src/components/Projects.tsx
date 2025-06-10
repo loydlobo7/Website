@@ -53,6 +53,16 @@ const Projects: React.FC = () => {
     ? projects 
     : projects.filter(project => project.tags.includes(activeCategory));
 
+  const closeModal = () => {
+    setSelectedProject(null);
+  };
+
+  const handleOverlayClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      closeModal();
+    }
+  };
+
   return (
     <section id="projects" className="py-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-cyber-grid bg-cyber-grid-size opacity-10 z-0"></div>
@@ -147,60 +157,65 @@ const Projects: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={handleOverlayClick}
             className="fixed inset-0 bg-cyber-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto holo-panel"
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto holo-panel bg-cyber-dark"
             >
               <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-white"
+                onClick={closeModal}
+                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center bg-cyber-dark/80 hover:bg-cyber-red/20 text-gray-400 hover:text-white rounded-full transition-all duration-200"
+                aria-label="Close modal"
               >
-                <X size={24} />
+                <X size={20} />
               </button>
               
-              <div className="h-64 bg-cover bg-center -mx-6 -mt-6 mb-6"
+              <div className="h-64 bg-cover bg-center -mx-6 -mt-6 mb-6 relative"
                 style={{ backgroundImage: `url(${selectedProject.image})` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/70 to-transparent opacity-80"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/70 to-transparent"></div>
               </div>
               
-              <h3 className="font-orbitron text-2xl font-bold mb-2 neon-text">
-                {selectedProject.title}
-              </h3>
-              
-              <div className="flex flex-wrap gap-2 mb-6">
-                {selectedProject.tags.map((tag) => (
-                  <span 
-                    key={tag} 
-                    className="bg-cyber-blue/10 text-cyber-blue text-xs px-2 py-1 rounded font-mono"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              
-              <p className="font-mono text-gray-300 mb-6 leading-relaxed">
-                {selectedProject.details}
-              </p>
-              
-              <div className="flex gap-4">
-                <a 
-                  href={selectedProject.link} 
-                  className="flex items-center gap-2 bg-cyber-blue/20 border border-cyber-blue/50 px-4 py-2 font-mono text-sm hover:bg-cyber-blue/30 transition-colors"
-                >
-                  View Live Demo <ExternalLink size={16} />
-                </a>
+              <div className="px-6 pb-6">
+                <h3 className="font-orbitron text-2xl font-bold mb-2 neon-text">
+                  {selectedProject.title}
+                </h3>
                 
-                <a 
-                  href="#" 
-                  className="flex items-center gap-2 bg-cyber-purple/20 border border-cyber-purple/50 px-4 py-2 font-mono text-sm hover:bg-cyber-purple/30 transition-colors"
-                >
-                  Source Code <Github size={16} />
-                </a>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {selectedProject.tags.map((tag) => (
+                    <span 
+                      key={tag} 
+                      className="bg-cyber-blue/10 text-cyber-blue text-xs px-2 py-1 rounded font-mono"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                
+                <p className="font-mono text-gray-300 mb-6 leading-relaxed">
+                  {selectedProject.details}
+                </p>
+                
+                <div className="flex gap-4">
+                  <a 
+                    href={selectedProject.link} 
+                    className="flex items-center gap-2 bg-cyber-blue/20 border border-cyber-blue/50 px-4 py-2 font-mono text-sm hover:bg-cyber-blue/30 transition-colors rounded"
+                  >
+                    View Live Demo <ExternalLink size={16} />
+                  </a>
+                  
+                  <a 
+                    href="#" 
+                    className="flex items-center gap-2 bg-cyber-purple/20 border border-cyber-purple/50 px-4 py-2 font-mono text-sm hover:bg-cyber-purple/30 transition-colors rounded"
+                  >
+                    Source Code <Github size={16} />
+                  </a>
+                </div>
               </div>
             </motion.div>
           </motion.div>
