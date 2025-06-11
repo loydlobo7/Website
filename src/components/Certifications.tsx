@@ -32,7 +32,7 @@ const Certifications: React.FC = () => {
       date: "2023",
       icon: <Sheild size={24} />,
       iconName: "Python",
-      color: "cyber-blue"
+      color:"cyber-magenta"
     },
     {
       id: 2,
@@ -41,7 +41,7 @@ const Certifications: React.FC = () => {
       date: "2025",
       icon: <Cpu size={24} />,
       iconName: "PCB Design",
-      color: "cyber-magenta"
+      color:  "cyber-blue"
     },
     {
       id: 3,
