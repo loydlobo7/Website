@@ -22,7 +22,7 @@ const Volunteer: React.FC = () => {
       period: "2022 - Present",
       description: "Mentoring high school students in electronics and robotics projects",
       icon: <BookOpen size={24} />,
-      iconName: "Education",
+      iconName: "/src/components/images/tedx.jpeg",
       color: "cyber-blue"
     },
     {
