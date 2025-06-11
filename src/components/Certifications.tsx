@@ -57,9 +57,9 @@ const Certifications: React.FC = () => {
   const achievements: Achievement[] = [
     {
       id: 1,
-      title: "Winner - National Robotics Championship",
-      description: "First place in autonomous navigation category with custom-built robot",
-      date: "2024",
+      title: "Winner - Line Follower Bot In National Institute of Technology Calicut",
+      description: " Won 1st prize in Line Follower Bot in NIT Calicut.",
+      date: "2023",
       icon: <Trophy size={24} />,
       iconName: "Championship",
       color: "cyber-yellow",
@@ -67,8 +67,8 @@ const Certifications: React.FC = () => {
     },
     {
       id: 2,
-      title: "Best Innovation Award",
-      description: "Recognized for developing IoT-based smart agriculture monitoring system",
+      title: "Maze Solver",
+      description: " Maze Solver Participated in IIT Bombay Techfest A national Level competition. ",
       date: "2023",
       icon: <Star size={24} />,
       iconName: "Innovation",
