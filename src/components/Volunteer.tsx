@@ -21,7 +21,7 @@ const Volunteer: React.FC = () => {
       organization: "Local Schools Initiative",
       period: "2022 - Present",
       description: "Mentoring high school students in electronics and robotics projects",
-      icon: </src/components/images/tedx.jpeg />,
+      icon: "/src/components/images/tedx.jpeg",
       iconName: "TEDx SJEC",
       color: "cyber-blue"
     },
