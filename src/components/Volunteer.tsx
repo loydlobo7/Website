@@ -27,15 +27,24 @@ const Volunteer: React.FC = () => {
     },
     {
       id: 2,
-      title: "Tech Workshop Facilitator",
-      organization: "Community Tech Hub",
-      period: "2021 - Present",
-      description: "Conducting free workshops on basic electronics and programming",
+      title: "Robotics Mentor",
+      organization: "Byndoor",
+      period: "2021",
+      description: "Conducting free workshops on basic electronics and programming,Guiding students in robotics competitions and projects",
       icon: <Lightbulb size={24} />,
       iconName: "Workshop",
       color: "cyber-magenta"
     },
-   
+    {
+      id: 3,
+      title: "Robotics Club Mentor",
+      organization: "Youth Robotics Association",
+      period: "2023 - Present",
+      description: "Guiding students in robotics competitions and projects",
+      icon: <Users size={24} />,
+      iconName: "Mentorship",
+      color: "cyber-yellow"
+    }
   ];
 
   return (
