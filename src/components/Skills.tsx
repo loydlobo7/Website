@@ -8,6 +8,12 @@ interface Skill {
   color: string;
 }
 
+interface TechCategory {
+  title: string;
+  color: string;
+  items: string[];
+}
+
 const Skills: React.FC = () => {
   const skillsList: Skill[] = [
     { name: 'Circuit Design', icon: <Cpu size={24} />, color: 'cyber-blue' },
@@ -24,24 +30,32 @@ const Skills: React.FC = () => {
     { name: 'Hardware Security', icon: <Shield size={24} />, color: 'cyber-red' },
   ];
 
-  const techStack = [
-    { name: 'EAGLE', icon: 'https://www.autodesk.com/content/dam/autodesk/www/products/fusion-360/fusion-360-lockup-1200x630.png' },
-    { name: 'Altium Designer', icon: '/src/components/images/altium.png' },
-    { name: 'Arduino', icon: 'https://cdn.worldvectorlogo.com/logos/arduino-1.svg' },
-    { name: 'Raspberry Pi', icon: 'https://www.raspberrypi.com/app/uploads/2022/02/COLOUR-Raspberry-Pi-Symbol-Registered.png' },
-    { name: 'STM32', icon: 'https://www.st.com/content/ccc/site/company/b005/93/70/e4/37/3b/44/ac/logo_footer_st.png/jcr:content/translations/en.logo_footer_st.png' },
-    { name: 'ESP32', icon: 'https://www.espressif.com/sites/all/themes/espressif/logo-black.svg' },
-    { name: 'KiCad', icon: 'https://www.kicad.org/img/kicad_logo_small.png' },
-    { name: 'Verilog', icon: 'https://cdn.icon-icons.com/icons2/2107/PNG/512/file_type_verilog_icon_130092.png' },
-    { name: 'VHDL', icon: 'https://cdn.icon-icons.com/icons2/2107/PNG/512/file_type_vhdl_icon_130091.png' },
-    { name: 'C/C++', icon: 'https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg' },
-    { name: 'Python', icon: 'https://www.python.org/static/community_logos/python-logo-generic.svg' },
-    { name: 'MATLAB', icon: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png' },
-    { name: 'LabVIEW', icon: 'https://www.ni.com/site/includes/header/images/NI_Logo.svg' },
-    { name: 'Xilinx', icon: 'https://www.xilinx.com/content/dam/xilinx/imgs/press/media-kits/corporate/xilinx-logo.png' },
-    { name: 'PSpice', icon: 'https://www.cadence.com/content/dam/cadence-www/global/en_US/images/tools/pcb-design-and-analysis/orcad-capture-pcb-flow-image.png' },
-    { name: 'MQTT', icon: 'https://mqtt.org/assets/img/mqtt-logo-transp.png' },
-    { name: 'TensorFlow Lite', icon: 'https://www.tensorflow.org/images/tf_logo_social.png' },
+  const techCategories: TechCategory[] = [
+    {
+      title: 'Hardware Designing Tools',
+      color: 'cyber-blue',
+      items: ['Altium Designer', 'KiCad', 'Cadence Virtuoso']
+    },
+    {
+      title: 'Platforms & Microcontrollers',
+      color: 'cyber-magenta',
+      items: ['STM32', 'Arduino', 'Raspberry Pi', 'ESP32', 'NodeMCU', 'IoT & Embedded Systems']
+    },
+    {
+      title: 'Simulation Tools',
+      color: 'cyber-yellow',
+      items: ['LTSpice', 'Multisim', 'Gazebo', 'RViz']
+    },
+    {
+      title: 'Software',
+      color: 'cyber-purple',
+      items: ['ROS2', 'Python', 'Embedded C/C++', 'Linux', 'Computer Vision', 'Machine Learning', 'MS Excel', 'FIGMA']
+    },
+    {
+      title: 'Development Tools',
+      color: 'cyber-green',
+      items: ['STM32CubeIDE', 'PlatformIO', 'Arduino IDE', 'Thonny']
+    }
   ];
 
   const containerVariants = {
@@ -149,28 +163,44 @@ const Skills: React.FC = () => {
               TECHNOLOGIES & TOOLS
             </h3>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-              {techStack.map((tech) => (
-                <motion.div 
-                  key={tech.name}
-                  whileHover={{ 
-                    scale: 1.1,
-                    boxShadow: '0 0 15px rgba(0, 255, 255, 0.5)'
-                  }}
-                  className="flex flex-col items-center gap-3 p-4 bg-cyber-dark/50 rounded-lg border border-cyber-blue/30 hover:border-cyber-blue transition-all duration-300"
+            <div className="space-y-8">
+              {techCategories.map((category, categoryIndex) => (
+                <motion.div
+                  key={category.title}
+                  initial={{ opacity: 0, x: categoryIndex % 2 === 0 ? -50 : 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
+                  viewport={{ once: true }}
+                  className="holo-panel"
                 >
-                  <div className="w-12 h-12 relative flex items-center justify-center">
-                    <img 
-                      src={tech.icon} 
-                      alt={tech.name}
-                      className="w-full h-full object-contain"
-                      style={{ filter: 'brightness(1) contrast(1.2)' }}
-                      onError={(e) => {
-                        e.currentTarget.src = 'https://via.placeholder.com/48?text=' + tech.name[0];
-                      }}
-                    />
+                  <h4 className={`font-orbitron text-lg font-bold mb-4 text-${category.color} text-left`}>
+                    {category.title}
+                  </h4>
+                  
+                  <div className="flex flex-wrap gap-3">
+                    {category.items.map((item, itemIndex) => (
+                      <motion.div
+                        key={item}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.4, delay: itemIndex * 0.05 }}
+                        viewport={{ once: true }}
+                        whileHover={{ 
+                          scale: 1.05,
+                          boxShadow: `0 0 10px ${
+                            category.color === 'cyber-blue' ? '#00FFFF' :
+                            category.color === 'cyber-magenta' ? '#FF00FF' :
+                            category.color === 'cyber-yellow' ? '#FFD300' :
+                            category.color === 'cyber-purple' ? '#9900FF' :
+                            '#00FF66'
+                          }`
+                        }}
+                        className={`px-4 py-2 bg-${category.color}/10 border border-${category.color}/30 rounded-md font-mono text-sm text-${category.color} hover:bg-${category.color}/20 transition-all duration-300 cursor-pointer`}
+                      >
+                        {item}
+                      </motion.div>
+                    ))}
                   </div>
-                  <span className="font-mono text-xs text-center text-gray-300">{tech.name}</span>
                 </motion.div>
               ))}
             </div>
