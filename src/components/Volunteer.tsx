@@ -35,16 +35,7 @@ const Volunteer: React.FC = () => {
       iconName: "Workshop",
       color: "cyber-magenta"
     },
-    {
-      id: 3,
-      title: "Robotics Club Mentor",
-      organization: "Youth Robotics Association",
-      period: "2023 - Present",
-      description: "Guiding students in robotics competitions and projects",
-      icon: <Users size={24} />,
-      iconName: "Mentorship",
-      color: "cyber-yellow"
-    }
+   
   ];
 
   return (
