@@ -163,7 +163,8 @@ const Skills: React.FC = () => {
                     <img 
                       src={tech.icon} 
                       alt={tech.name}
-                      className="w-full h-full object-contain filter brightness-200"
+                      className="w-full h-full object-contain"
+                      style={{ filter: 'brightness(1) contrast(1.2)' }}
                       onError={(e) => {
                         e.currentTarget.src = 'https://via.placeholder.com/48?text=' + tech.name[0];
                       }}

@@ -17,35 +17,80 @@ const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const containerRef = useRef<HTMLDivElement>(null);
   
-  const categories = ['all', 'embedded', 'iot', 'robotics', 'power'];
+  const categories = ['all', 'embedded', 'iot', 'robotics', 'computer-vision', 'safety', 'health'];
   
   const projects: Project[] = [
     {
       id: 1,
-      title: "NeuraPulse",
-      description: "Brain-computer interface for assistive technology applications",
-      image: "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      tags: ['embedded', 'iot'],
-      link: "#",
-      details: "NeuraPulse is a cutting-edge brain-computer interface designed to help people with mobility impairments. The system uses advanced signal processing algorithms to interpret brain waves and translate them into control signals for external devices."
+      title: "Hand Gesture Controlled Virtual Steering Wheel",
+      description: "Control PC games using hand gestures with computer vision and real-time gesture detection",
+      image: "https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['computer-vision', 'embedded'],
+      link: "https://www.youtube.com/watch?v=SWBh5BFjK2I",
+      details: "This project replaces physical steering hardware with hand gestures, allowing users to control car games like Traffic Racer or GTA using only a webcam. Built entirely in Python, it uses real-time computer vision and gesture detection to simulate keyboard inputs like W, A, S, and D — letting users steer, accelerate, and brake without touching a keyboard or controller."
     },
     {
       id: 2,
-      title: "QuantumGrid",
-      description: "Smart power distribution system with AI load balancing",
-      image: "https://images.pexels.com/photos/414837/pexels-photo-414837.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      tags: ['power', 'iot'],
+      title: "Motorized Ergometer with BPM Feedback",
+      description: "Adaptive ergometer for paralyzed patients using real-time pulse data to control motor functions",
+      image: "https://images.pexels.com/photos/6111563/pexels-photo-6111563.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['health', 'embedded', 'iot'],
       link: "#",
-      details: "QuantumGrid revolutionizes power distribution by implementing an AI-driven load balancing system. The technology optimizes electricity usage across industrial facilities, reducing energy waste by up to 30%."
+      details: "Developing an adaptive ergometer designed for paralyzed individuals, using real-time pulse data to control motor functions. The device adjusts workout intensity based on heart rate, improving accessibility and providing tailored rehabilitation sessions. Research and development of a Motorized Ergometer with feedback from paralysed patient vitals (BPM)."
     },
     {
       id: 3,
-      title: "AeroSwarm",
-      description: "Autonomous drone swarm with mesh networking capabilities",
-      image: "https://images.pexels.com/photos/442587/pexels-photo-442587.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      tags: ['robotics', 'embedded'],
+      title: "IoT Soil Moisture Detection & Auto Watering",
+      description: "Smart agriculture system with real-time monitoring and automated watering based on soil conditions",
+      image: "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['iot', 'embedded'],
+      link: "https://www.youtube.com/watch?v=NKY-yCzh5bQ&t=1s",
+      details: "I recently developed an IoT-based soil moisture detection and automatic watering system to promote efficient water usage in agriculture and gardening. This system continuously monitors soil moisture levels and automatically waters plants when moisture falls below a set threshold, optimizing plant health and water conservation. Key Features: Real-Time Monitoring using IoT sensors, Automated Watering mechanism, and Water Conservation through precise water delivery."
+    },
+    {
+      id: 4,
+      title: "LPG Gas Leakage Detector with GSM",
+      description: "Safety system with real-time gas monitoring and SMS alerts via GSM technology",
+      image: "https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['safety', 'iot', 'embedded'],
       link: "#",
-      details: "AeroSwarm enables coordinated operation of multiple autonomous drones using advanced mesh networking. Each drone is equipped with custom flight controllers and collision avoidance sensors."
+      details: "We recently developed an LPG leakage detector that uses GSM technology for enhanced safety and real-time alerts. This project combines gas detection sensors with a GSM module to automatically notify users via SMS in the event of an LPG leak, ensuring a quick response to prevent accidents. Key Features: Real-time Gas Monitoring, GSM Alert System with instant SMS notifications, and Enhanced Safety for households and commercial spaces."
+    },
+    {
+      id: 5,
+      title: "COVID-19 Face Touch Prevention Cap",
+      description: "Smart cap with proximity sensors to prevent face-touching and reduce virus transmission",
+      image: "https://images.pexels.com/photos/4167541/pexels-photo-4167541.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['safety', 'health', 'embedded'],
+      link: "https://www.youtube.com/watch?v=f1_TyxgocZI",
+      details: "I developed a unique cap that helps prevent face-touching, a simple yet effective way to reduce the spread of viruses like COVID-19. This cap uses a sensor mechanism that detects when hands come too close to the face and triggers a gentle alert, reminding the wearer to avoid touching their face. Project Highlights: Proximity Detection, COVID-19 Safety awareness, and Innovation for Health with an easy-to-wear everyday solution."
+    },
+    {
+      id: 6,
+      title: "Arduino Electronic Dice",
+      description: "Digital dice system using Arduino with LED display and random number generation",
+      image: "https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['embedded', 'robotics'],
+      link: "https://www.youtube.com/watch?v=Qtt5dE4TtE8&t=1s",
+      details: "Created an electronic dice using Arduino that generates random numbers and displays them through LEDs. This project demonstrates basic embedded programming, random number generation, and LED control systems. Perfect for board games and educational purposes, showcasing fundamental Arduino programming and circuit design skills."
+    },
+    {
+      id: 7,
+      title: "Multi-Terrain Inspection Robot on ROS2",
+      description: "Autonomous robot for terrain inspection using ROS2 framework with advanced navigation",
+      image: "https://images.pexels.com/photos/2085831/pexels-photo-2085831.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['robotics', 'embedded', 'computer-vision'],
+      link: "#",
+      details: "Final year project developing a multi-terrain inspection robot using ROS2 (Robot Operating System 2). The robot is designed to navigate various terrains autonomously while performing inspection tasks. Features include advanced sensor integration, path planning algorithms, obstacle avoidance, and real-time data collection for inspection purposes."
+    },
+    {
+      id: 8,
+      title: "Smart Home Automation System",
+      description: "Complete IoT-based home automation with mobile app control and voice commands",
+      image: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      tags: ['iot', 'embedded'],
+      link: "#",
+      details: "Comprehensive smart home automation system that allows users to control lights, fans, appliances, and security systems through a mobile application and voice commands. The system integrates multiple sensors, actuators, and communication protocols to create a seamless smart home experience with energy monitoring and scheduling capabilities."
     }
   ];
   
@@ -94,7 +139,7 @@ const Projects: React.FC = () => {
                     : 'bg-transparent border border-gray-700 text-gray-400 hover:border-cyber-blue/50 hover:text-cyber-blue/50'
                 }`}
               >
-                {category}
+                {category.replace('-', ' ')}
               </button>
             ))}
           </div>
@@ -202,12 +247,16 @@ const Projects: React.FC = () => {
                 </p>
                 
                 <div className="flex gap-4">
-                  <a 
-                    href={selectedProject.link} 
-                    className="flex items-center gap-2 bg-cyber-blue/20 border border-cyber-blue/50 px-4 py-2 font-mono text-sm hover:bg-cyber-blue/30 transition-colors rounded"
-                  >
-                    View Live Demo <ExternalLink size={16} />
-                  </a>
+                  {selectedProject.link !== "#" && (
+                    <a 
+                      href={selectedProject.link} 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-cyber-blue/20 border border-cyber-blue/50 px-4 py-2 font-mono text-sm hover:bg-cyber-blue/30 transition-colors rounded"
+                    >
+                      View Live Demo <ExternalLink size={16} />
+                    </a>
+                  )}
                   
                   <a 
                     href="#" 
