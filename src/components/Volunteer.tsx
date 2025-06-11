@@ -17,10 +17,10 @@ const Volunteer: React.FC = () => {
   const volunteerWork: VolunteerWork[] = [
     {
       id: 1,
-      title: "STEM Education Mentor",
-      organization: "Local Schools Initiative",
-      period: "2022 - Present",
-      description: "Mentoring high school students in electronics and robotics projects",
+      title: "Technical Volunteer",
+      organization: "TEDx SJEC",
+      period: "DEC-2024",
+      description: "Handled all Technical aspects like Lights,Audio Systems Etc",
       icon: <BookOpen size={24} />,
       iconName: "Education",
       color: "cyber-blue"
