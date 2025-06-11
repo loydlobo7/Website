@@ -38,18 +38,18 @@ const Certifications: React.FC = () => {
       id: 2,
       title: "The Altium Education PCB Design Course",
       issuer: "Altium Education",
-      date: "2025",
+      date: "Feb-2025",
       icon: <Cpu size={24} />,
       iconName: "PCB Design",
       color:  "cyber-blue"
     },
     {
       id: 3,
-      title: "FPGA Design Expert",
-      issuer: "Intel FPGA Academy",
-      date: "2022",
+      title: "Python BootCamp",
+      issuer: "St Joseph Engineering College",
+      date: "Feb-2023",
       icon: <Code size={24} />,
-      iconName: "FPGA",
+      iconName: "Python Bootcamp",
       color: "cyber-yellow"
     }
   ];
