@@ -27,11 +27,11 @@ const Certifications: React.FC = () => {
   const certifications: Certification[] = [
     {
       id: 1,
-      title: "Advanced Embedded Systems",
-      issuer: "ARM Education",
+      title: "The Complete Python Bootcamp From Zero to Hero in Python",
+      issuer: "Jose Portilla, Pierian Training",
       date: "2023",
       icon: <Cpu size={24} />,
-      iconName: "Embedded Systems",
+      iconName: "Python",
       color: "cyber-blue"
     },
     {
