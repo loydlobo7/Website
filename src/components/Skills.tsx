@@ -1,8 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Ship as Chip, PenTool, Bluetooth, Wifi, Zap, Code, Server, Smartphone, Radio, Gauge, Shield } from 'lucide-react';
+import { 
+  Cpu, 
+  Ship as Chip, 
+  PenTool, 
+  Bluetooth, 
+  Wifi, 
+  Zap, 
+  Code, 
+  Server, 
+  Smartphone, 
+  Radio, 
+  Gauge, 
+  Shield,
+  Wrench,
+  Monitor,
+  Microchip,
+  CircuitBoard,
+  Layers,
+  Terminal,
+  Gamepad2,
+  Database,
+  FileCode,
+  Settings,
+  Cog,
+  HardDrive,
+  Activity,
+  Brain,
+  Eye,
+  BarChart3,
+  Figma
+} from 'lucide-react';
 
 interface Skill {
+  name: string;
+  icon: React.ReactNode;
+  color: string;
+}
+
+interface TechItem {
   name: string;
   icon: React.ReactNode;
   color: string;
@@ -11,7 +47,7 @@ interface Skill {
 interface TechCategory {
   title: string;
   color: string;
-  items: string[];
+  items: TechItem[];
 }
 
 const Skills: React.FC = () => {
@@ -34,27 +70,57 @@ const Skills: React.FC = () => {
     {
       title: 'Hardware Designing Tools',
       color: 'cyber-blue',
-      items: ['Altium Designer', 'KiCad', 'Cadence Virtuoso']
+      items: [
+        { name: 'Altium Designer', icon: <CircuitBoard size={20} />, color: 'cyber-blue' },
+        { name: 'KiCad', icon: <Layers size={20} />, color: 'cyber-magenta' },
+        { name: 'Cadence Virtuoso', icon: <Microchip size={20} />, color: 'cyber-purple' }
+      ]
     },
     {
       title: 'Platforms & Microcontrollers',
       color: 'cyber-magenta',
-      items: ['STM32', 'Arduino', 'Raspberry Pi', 'ESP32', 'NodeMCU', 'IoT & Embedded Systems']
+      items: [
+        { name: 'STM32', icon: <Cpu size={20} />, color: 'cyber-blue' },
+        { name: 'Arduino', icon: <CircuitBoard size={20} />, color: 'cyber-green' },
+        { name: 'Raspberry Pi', icon: <Monitor size={20} />, color: 'cyber-red' },
+        { name: 'ESP32', icon: <Wifi size={20} />, color: 'cyber-yellow' },
+        { name: 'NodeMCU', icon: <Radio size={20} />, color: 'cyber-purple' },
+        { name: 'IoT & Embedded Systems', icon: <Chip size={20} />, color: 'cyber-magenta' }
+      ]
     },
     {
       title: 'Simulation Tools',
       color: 'cyber-yellow',
-      items: ['LTSpice', 'Multisim', 'Gazebo', 'RViz']
+      items: [
+        { name: 'LTSpice', icon: <Activity size={20} />, color: 'cyber-blue' },
+        { name: 'Multisim', icon: <BarChart3 size={20} />, color: 'cyber-green' },
+        { name: 'Gazebo', icon: <Gamepad2 size={20} />, color: 'cyber-purple' },
+        { name: 'RViz', icon: <Eye size={20} />, color: 'cyber-yellow' }
+      ]
     },
     {
       title: 'Software',
       color: 'cyber-purple',
-      items: ['ROS2', 'Python', 'Embedded C/C++', 'Linux', 'Computer Vision', 'Machine Learning', 'MS Excel', 'FIGMA']
+      items: [
+        { name: 'ROS2', icon: <Cog size={20} />, color: 'cyber-blue' },
+        { name: 'Python', icon: <Code size={20} />, color: 'cyber-yellow' },
+        { name: 'Embedded C/C++', icon: <FileCode size={20} />, color: 'cyber-magenta' },
+        { name: 'Linux', icon: <Terminal size={20} />, color: 'cyber-green' },
+        { name: 'Computer Vision', icon: <Eye size={20} />, color: 'cyber-purple' },
+        { name: 'Machine Learning', icon: <Brain size={20} />, color: 'cyber-red' },
+        { name: 'MS Excel', icon: <BarChart3 size={20} />, color: 'cyber-blue' },
+        { name: 'FIGMA', icon: <Figma size={20} />, color: 'cyber-magenta' }
+      ]
     },
     {
       title: 'Development Tools',
       color: 'cyber-green',
-      items: ['STM32CubeIDE', 'PlatformIO', 'Arduino IDE', 'Thonny']
+      items: [
+        { name: 'STM32CubeIDE', icon: <Settings size={20} />, color: 'cyber-blue' },
+        { name: 'PlatformIO', icon: <Database size={20} />, color: 'cyber-purple' },
+        { name: 'Arduino IDE', icon: <Code size={20} />, color: 'cyber-green' },
+        { name: 'Thonny', icon: <Terminal size={20} />, color: 'cyber-yellow' }
+      ]
     }
   ];
 
@@ -78,6 +144,20 @@ const Skills: React.FC = () => {
         duration: 0.6,
         type: "spring",
         stiffness: 100
+      }
+    }
+  };
+
+  const techItemVariants = {
+    hidden: { opacity: 0, scale: 0.8, rotateY: -90 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      rotateY: 0,
+      transition: { 
+        duration: 0.5,
+        type: "spring",
+        stiffness: 120
       }
     }
   };
@@ -173,34 +253,95 @@ const Skills: React.FC = () => {
                   viewport={{ once: true }}
                   className="holo-panel"
                 >
-                  <h4 className={`font-orbitron text-lg font-bold mb-4 text-${category.color} text-left`}>
+                  <h4 className={`font-orbitron text-lg font-bold mb-4 text-${category.color} text-left flex items-center gap-2`}>
+                    <motion.div
+                      animate={{ 
+                        rotate: [0, 360],
+                        scale: [1, 1.2, 1]
+                      }}
+                      transition={{ 
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "linear"
+                      }}
+                    >
+                      <Wrench className={`text-${category.color}`} size={20} />
+                    </motion.div>
                     {category.title}
                   </h4>
                   
-                  <div className="flex flex-wrap gap-3">
+                  <motion.div 
+                    className="flex flex-wrap gap-3"
+                    variants={containerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                  >
                     {category.items.map((item, itemIndex) => (
                       <motion.div
-                        key={item}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.4, delay: itemIndex * 0.05 }}
-                        viewport={{ once: true }}
+                        key={item.name}
+                        variants={techItemVariants}
                         whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: `0 0 10px ${
-                            category.color === 'cyber-blue' ? '#00FFFF' :
-                            category.color === 'cyber-magenta' ? '#FF00FF' :
-                            category.color === 'cyber-yellow' ? '#FFD300' :
-                            category.color === 'cyber-purple' ? '#9900FF' :
-                            '#00FF66'
+                          scale: 1.1,
+                          rotateY: 15,
+                          boxShadow: `0 0 15px ${
+                            item.color === 'cyber-blue' ? '#00FFFF' :
+                            item.color === 'cyber-magenta' ? '#FF00FF' :
+                            item.color === 'cyber-yellow' ? '#FFD300' :
+                            item.color === 'cyber-purple' ? '#9900FF' :
+                            item.color === 'cyber-green' ? '#00FF66' :
+                            '#FF0033'
                           }`
                         }}
-                        className={`px-4 py-2 bg-${category.color}/10 border border-${category.color}/30 rounded-md font-mono text-sm text-${category.color} hover:bg-${category.color}/20 transition-all duration-300 cursor-pointer`}
+                        className={`group relative px-4 py-3 bg-${category.color}/10 border border-${category.color}/30 rounded-md font-mono text-sm text-${category.color} hover:bg-${category.color}/20 transition-all duration-300 cursor-pointer overflow-hidden`}
                       >
-                        {item}
+                        {/* Animated background effect */}
+                        <motion.div
+                          className={`absolute inset-0 bg-gradient-to-r from-${item.color}/20 via-transparent to-${item.color}/20 opacity-0 group-hover:opacity-100`}
+                          animate={{
+                            x: ['-100%', '100%']
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "linear"
+                          }}
+                        />
+                        
+                        <div className="relative flex items-center gap-2">
+                          <motion.div
+                            className={`text-${item.color}`}
+                            animate={{ 
+                              rotate: [0, 5, -5, 0],
+                            }}
+                            transition={{ 
+                              duration: 2,
+                              repeat: Infinity,
+                              repeatType: "reverse",
+                              delay: itemIndex * 0.1
+                            }}
+                          >
+                            {item.icon}
+                          </motion.div>
+                          <span className="relative z-10">{item.name}</span>
+                        </div>
+                        
+                        {/* Pulse effect on hover */}
+                        <motion.div
+                          className={`absolute inset-0 border-2 border-${item.color}/50 rounded-md opacity-0 group-hover:opacity-100`}
+                          animate={{
+                            scale: [1, 1.05, 1],
+                            opacity: [0, 0.5, 0]
+                          }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                        />
                       </motion.div>
                     ))}
-                  </div>
+                  </motion.div>
                 </motion.div>
               ))}
             </div>
