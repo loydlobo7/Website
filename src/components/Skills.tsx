@@ -1,36 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Cpu, 
-  Ship as Chip, 
-  PenTool, 
-  Bluetooth, 
-  Wifi, 
-  Zap, 
-  Code, 
-  Server, 
-  Smartphone, 
-  Radio, 
-  Gauge, 
-  Shield,
-  Wrench,
-  Monitor,
-  Microchip,
-  CircuitBoard,
-  Layers,
-  Terminal,
-  Gamepad2,
-  Database,
-  FileCode,
-  Settings,
-  Cog,
-  HardDrive,
-  Activity,
-  Brain,
-  Eye,
-  BarChart3,
-  Figma
-} from 'lucide-react';
+import { Cpu, Ship as Chip, PenTool, Bluetooth, Wifi, Zap, Code, Server, Smartphone, Radio, Gauge, Shield, Wrench, Monitor, Microwave as Microchip, CircuitBoard, Layers, Terminal, Gamepad2, Database, FileCode, Settings, Cog, HardDrive, Activity, Brain, Eye, BarChart3, Figma } from 'lucide-react';
 
 interface Skill {
   name: string;
