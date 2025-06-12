@@ -30,7 +30,7 @@ const Certifications: React.FC = () => {
       title: "The Complete Python Bootcamp From Zero to Hero in Python",
       issuer: "Jose Portilla, Pierian Training",
       date: "2023",
-      icon: <Sheild size={24} />,
+      icon: <Shield size={24} />,
       iconName: "Python",
       color:"cyber-magenta"
     },
