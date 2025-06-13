@@ -1,6 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Ship as Chip, PenTool, Bluetooth, Wifi, Zap, Code, Server, Smartphone, Radio, Gauge, Shield, Wrench, Monitor, Microwave as Microchip, CircuitBoard, Layers, Terminal, Gamepad2, Database, FileCode, Settings, Cog, HardDrive, Activity, Brain, Eye, BarChart3, Figma } from 'lucide-react';
+import { Cpu, PenTool, Bluetooth, Wifi, Zap, Code, Server, Smartphone, Radio, Gauge, Shield, Wrench, Monitor, Microwave as Microchip, CircuitBoard, Layers, Terminal, Gamepad2, Database, FileCode, Settings, Cog, HardDrive, Activity, Brain, Eye, BarChart3 } from 'lucide-react';
+import { 
+  SiAltiumdesigner, 
+  SiArduino, 
+  SiRaspberrypi, 
+  SiEspressif, 
+  SiPython, 
+  SiCplusplus, 
+  SiLinux, 
+  SiRos, 
+  SiMicrosoft, 
+  SiFigma,
+  SiStmicroelectronics,
+  SiPlatformio,
+  SiGazebo
+} from 'react-icons/si';
+import { 
+  FaMicrochip, 
+  FaWifi, 
+  FaBluetooth, 
+  FaCode, 
+  FaEye, 
+  FaBrain, 
+  FaChartBar 
+} from 'react-icons/fa';
+import { 
+  TbCircuitResistor, 
+  TbCircuitCapacitor, 
+  TbCircuitInductor 
+} from 'react-icons/tb';
 
 interface Skill {
   name: string;
@@ -22,14 +51,14 @@ interface TechCategory {
 
 const Skills: React.FC = () => {
   const skillsList: Skill[] = [
-    { name: 'Circuit Design', icon: <Cpu size={24} />, color: 'cyber-blue' },
+    { name: 'Circuit Design', icon: <TbCircuitResistor size={24} />, color: 'cyber-blue' },
     { name: 'PCB Layout', icon: <PenTool size={24} />, color: 'cyber-magenta' },
-    { name: 'Embedded Systems', icon: <Chip size={24} />, color: 'cyber-yellow' },
-    { name: 'Bluetooth/BLE', icon: <Bluetooth size={24} />, color: 'cyber-purple' },
+    { name: 'Embedded Systems', icon: <FaMicrochip size={24} />, color: 'cyber-yellow' },
+    { name: 'Bluetooth/BLE', icon: <FaBluetooth size={24} />, color: 'cyber-purple' },
     { name: 'RF Engineering', icon: <Radio size={24} />, color: 'cyber-blue' },
     { name: 'Power Electronics', icon: <Zap size={24} />, color: 'cyber-green' },
-    { name: 'IoT Development', icon: <Wifi size={24} />, color: 'cyber-yellow' },
-    { name: 'Firmware Development', icon: <Code size={24} />, color: 'cyber-magenta' },
+    { name: 'IoT Development', icon: <FaWifi size={24} />, color: 'cyber-yellow' },
+    { name: 'Firmware Development', icon: <FaCode size={24} />, color: 'cyber-magenta' },
     { name: 'FPGA Design', icon: <Server size={24} />, color: 'cyber-purple' },
     { name: 'Mobile App Integration', icon: <Smartphone size={24} />, color: 'cyber-yellow' },
     { name: 'Signal Processing', icon: <Gauge size={24} />, color: 'cyber-blue' },
@@ -41,21 +70,21 @@ const Skills: React.FC = () => {
       title: 'Hardware Designing Tools',
       color: 'cyber-blue',
       items: [
-        { name: 'Altium Designer', icon: <CircuitBoard size={20} />, color: 'cyber-blue' },
-        { name: 'KiCad', icon: <Layers size={20} />, color: 'cyber-magenta' },
-        { name: 'Cadence Virtuoso', icon: <Microchip size={20} />, color: 'cyber-purple' }
+        { name: 'Altium Designer', icon: <SiAltiumdesigner size={20} />, color: 'cyber-blue' },
+        { name: 'KiCad', icon: <TbCircuitCapacitor size={20} />, color: 'cyber-magenta' },
+        { name: 'Cadence Virtuoso', icon: <TbCircuitInductor size={20} />, color: 'cyber-purple' }
       ]
     },
     {
       title: 'Platforms & Microcontrollers',
       color: 'cyber-magenta',
       items: [
-        { name: 'STM32', icon: <Cpu size={20} />, color: 'cyber-blue' },
-        { name: 'Arduino', icon: <CircuitBoard size={20} />, color: 'cyber-green' },
-        { name: 'Raspberry Pi', icon: <Monitor size={20} />, color: 'cyber-red' },
-        { name: 'ESP32', icon: <Wifi size={20} />, color: 'cyber-yellow' },
-        { name: 'NodeMCU', icon: <Radio size={20} />, color: 'cyber-purple' },
-        { name: 'IoT & Embedded Systems', icon: <Chip size={20} />, color: 'cyber-magenta' }
+        { name: 'STM32', icon: <SiStmicroelectronics size={20} />, color: 'cyber-blue' },
+        { name: 'Arduino', icon: <SiArduino size={20} />, color: 'cyber-green' },
+        { name: 'Raspberry Pi', icon: <SiRaspberrypi size={20} />, color: 'cyber-red' },
+        { name: 'ESP32', icon: <SiEspressif size={20} />, color: 'cyber-yellow' },
+        { name: 'NodeMCU', icon: <FaWifi size={20} />, color: 'cyber-purple' },
+        { name: 'IoT & Embedded Systems', icon: <FaMicrochip size={20} />, color: 'cyber-magenta' }
       ]
     },
     {
@@ -64,7 +93,7 @@ const Skills: React.FC = () => {
       items: [
         { name: 'LTSpice', icon: <Activity size={20} />, color: 'cyber-blue' },
         { name: 'Multisim', icon: <BarChart3 size={20} />, color: 'cyber-green' },
-        { name: 'Gazebo', icon: <Gamepad2 size={20} />, color: 'cyber-purple' },
+        { name: 'Gazebo', icon: <SiGazebo size={20} />, color: 'cyber-purple' },
         { name: 'RViz', icon: <Eye size={20} />, color: 'cyber-yellow' }
       ]
     },
@@ -72,24 +101,24 @@ const Skills: React.FC = () => {
       title: 'Software',
       color: 'cyber-purple',
       items: [
-        { name: 'ROS2', icon: <Cog size={20} />, color: 'cyber-blue' },
-        { name: 'Python', icon: <Code size={20} />, color: 'cyber-yellow' },
-        { name: 'Embedded C/C++', icon: <FileCode size={20} />, color: 'cyber-magenta' },
-        { name: 'Linux', icon: <Terminal size={20} />, color: 'cyber-green' },
-        { name: 'Computer Vision', icon: <Eye size={20} />, color: 'cyber-purple' },
-        { name: 'Machine Learning', icon: <Brain size={20} />, color: 'cyber-red' },
-        { name: 'MS Excel', icon: <BarChart3 size={20} />, color: 'cyber-blue' },
-        { name: 'FIGMA', icon: <Figma size={20} />, color: 'cyber-magenta' }
+        { name: 'ROS2', icon: <SiRos size={20} />, color: 'cyber-blue' },
+        { name: 'Python', icon: <SiPython size={20} />, color: 'cyber-yellow' },
+        { name: 'Embedded C/C++', icon: <SiCplusplus size={20} />, color: 'cyber-magenta' },
+        { name: 'Linux', icon: <SiLinux size={20} />, color: 'cyber-green' },
+        { name: 'Computer Vision', icon: <FaEye size={20} />, color: 'cyber-purple' },
+        { name: 'Machine Learning', icon: <FaBrain size={20} />, color: 'cyber-red' },
+        { name: 'MS Excel', icon: <SiMicrosoft size={20} />, color: 'cyber-blue' },
+        { name: 'FIGMA', icon: <SiFigma size={20} />, color: 'cyber-magenta' }
       ]
     },
     {
       title: 'Development Tools',
       color: 'cyber-green',
       items: [
-        { name: 'STM32CubeIDE', icon: <Settings size={20} />, color: 'cyber-blue' },
-        { name: 'PlatformIO', icon: <Database size={20} />, color: 'cyber-purple' },
-        { name: 'Arduino IDE', icon: <Code size={20} />, color: 'cyber-green' },
-        { name: 'Thonny', icon: <Terminal size={20} />, color: 'cyber-yellow' }
+        { name: 'STM32CubeIDE', icon: <SiStmicroelectronics size={20} />, color: 'cyber-blue' },
+        { name: 'PlatformIO', icon: <SiPlatformio size={20} />, color: 'cyber-purple' },
+        { name: 'Arduino IDE', icon: <SiArduino size={20} />, color: 'cyber-green' },
+        { name: 'Thonny', icon: <SiPython size={20} />, color: 'cyber-yellow' }
       ]
     }
   ];
