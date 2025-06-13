@@ -10,7 +10,6 @@ import {
   SiCplusplus, 
   SiLinux, 
   SiRos, 
-  SiMicrosoft, 
   SiFigma,
   SiStmicroelectronics,
   SiPlatformio
@@ -106,7 +105,7 @@ const Skills: React.FC = () => {
         { name: 'Linux', icon: <SiLinux size={20} />, color: 'cyber-green' },
         { name: 'Computer Vision', icon: <FaEye size={20} />, color: 'cyber-purple' },
         { name: 'Machine Learning', icon: <FaBrain size={20} />, color: 'cyber-red' },
-        { name: 'MS Excel', icon: <SiMicrosoft size={20} />, color: 'cyber-blue' },
+        { name: 'MS Excel', icon: <FileCode size={20} />, color: 'cyber-blue' },
         { name: 'FIGMA', icon: <SiFigma size={20} />, color: 'cyber-magenta' }
       ]
     },
