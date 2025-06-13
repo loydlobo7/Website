@@ -13,8 +13,7 @@ import {
   SiMicrosoft, 
   SiFigma,
   SiStmicroelectronics,
-  SiPlatformio,
-  SiGazebo
+  SiPlatformio
 } from 'react-icons/si';
 import { 
   FaMicrochip, 
@@ -93,7 +92,7 @@ const Skills: React.FC = () => {
       items: [
         { name: 'LTSpice', icon: <Activity size={20} />, color: 'cyber-blue' },
         { name: 'Multisim', icon: <BarChart3 size={20} />, color: 'cyber-green' },
-        { name: 'Gazebo', icon: <SiGazebo size={20} />, color: 'cyber-purple' },
+        { name: 'Gazebo', icon: <Cog size={20} />, color: 'cyber-purple' },
         { name: 'RViz', icon: <Eye size={20} />, color: 'cyber-yellow' }
       ]
     },
