@@ -1,46 +1,74 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Briefcase as BriefcaseBusiness } from 'lucide-react';
+import ukshatiLogo from "./images/ukshati copy.jpg";
+import nitkLogo from "./images/nitk3.jpg";
+import terrorbullLogo from "./images/terrorbull.png";
+
 
 interface ExperienceItem {
   id: number;
   title: string;
   company: string;
-  location: string;
+  location?: string;
   period: string;
   description: string[];
   technologies: string[];
-  logo: string;
+  logo?: string;
 }
 
 const Experience: React.FC = () => {
   const experiences: ExperienceItem[] = [
     {
+      id: 0,
+      title: "Software Engineer (Embedded Engineer)",
+      company: "CASABOT",
+      period: "AUG:2025 - Present",
+      description: [
+        "Cut LLM token use by 86% (14,046 to 2,022 per check) at identical accuracy by calling the Claude API directly; proven in a 76-call A/B test",
+        "Built 21 AI-learned automation types in Python and pandas for an on-device habit-learning engine; wrote 92% of its tests",
+        "Led a safety review of AI-generated automations, fixing 6 unsafe templates and a data-loss defect",
+        "Built zero-touch onboarding: gateways set up admin, voice and 7 integrations on first boot",
+        "Bundled 7 third-party smart home integrations (Loxone, Tuya, Frigate and more) with repeatable update scripts"
+      ],
+      technologies: ["Python", "Claude API", "Home Assistant", "Docker", "AWS", "ESPHome"]
+    },
+    {
       id: 1,
       title: "Embedded System Engineer",
       company: "Ukshati Technologies",
       location: "Mangalore, India",
-      period: "FEB:2025 - Present",
+      period: "FEB:2025 - MAY:2025",
       description: [
         "Lead development of LoRa Mobile Based Remote Controller Using Stm32 & Uart communication",
         "Working on Low Power System, Embedded C/C++, STM32CubeIDE, MicroPython, PCB Design, Testing and Validation, Hardware Integration, IoT connectivity."
       ],
       technologies: ["Analog Design", "Embedded Systems", "Firmware", "PCB Designing"],
-      logo: "/src/components/images/ukshati copy.jpg"
+      logo: ukshatiLogo
     },
     {
       id: 2,
       title: "Research And Development Intern",
       company: "National Institute of Technology Karnataka (NITK)",
       location: "Suratkal, India",
-      period: "AUG:2024 - DEC:2024",
+      period: "AUG:2024 - SEP:2024",
       description: [
         "Dept. of CENTRE FOR SYSTEM DESIGN (CSD)",
         "Research and development of a Motorized Ergometer with feedback from paralysed patient vitals (BPM)",
         "Lead Developer of Ergometer which helps paralyse Paitent to Exercise."
       ],
       technologies: ["ESP32","I2C Communication", "Embedded Systems", "Testing", "Prototyping"],
-      logo: "/src/components/images/nitk3.jpg"
+      logo: nitkLogo
+    },
+    {
+      id: 4,
+      title: "Embedded Systems Intern",
+      company: "Varcons Technologies",
+      period: "OCT:2023 - DEC:2023",
+      description: [
+        "Designed PCBs and built live Grafana dashboards for a Smart Parking System"
+      ],
+      technologies: ["PCB Design", "IoT", "Grafana"]
     },
     {
       id: 3,
@@ -53,7 +81,7 @@ const Experience: React.FC = () => {
         "Won & Participated in Technical Events"
       ],
       technologies: ["Electronics", "Arduino", "PID", "C/C++"],
-      logo: "/src/components/images/terrorbull.png"
+      logo: terrorbullLogo
     }
   ];
 
@@ -110,11 +138,15 @@ const Experience: React.FC = () => {
                   <div className="bg-cyber-dark p-6 rounded-2xl shadow-md border border-cyber-blue/30 holo-panel">
                     <div className="flex items-center gap-4 mb-4">
                    <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center p-1">
-  <img 
-    src={experience.logo} 
-    alt={`${experience.company} logo`}
-    className="w-full h-full object-contain rounded-full"
-  />
+  {experience.logo ? (
+    <img
+      src={experience.logo}
+      alt={`${experience.company} logo`}
+      className="w-full h-full object-contain rounded-full"
+    />
+  ) : (
+    <BriefcaseBusiness size={22} className="text-cyber-blue" />
+  )}
 </div>
 
                       <div>
@@ -131,10 +163,12 @@ const Experience: React.FC = () => {
                         <span className="font-mono">{experience.period}</span>
                       </div>
 
-                      <div className="flex items-center gap-1 text-cyber-purple">
-                        <MapPin size={14} />
-                        <span className="font-mono">{experience.location}</span>
-                      </div>
+                      {experience.location && (
+                        <div className="flex items-center gap-1 text-cyber-purple">
+                          <MapPin size={14} />
+                          <span className="font-mono">{experience.location}</span>
+                        </div>
+                      )}
                     </div>
 
                     <ul className="font-mono text-sm space-y-1 mb-3 list-disc list-inside text-gray-300">

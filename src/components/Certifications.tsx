@@ -26,6 +26,24 @@ interface Achievement {
 const Certifications: React.FC = () => {
   const certifications: Certification[] = [
     {
+      id: 4,
+      title: "Claude 101",
+      issuer: "Anthropic Academy",
+      date: "",
+      icon: <Award size={24} />,
+      iconName: "AI",
+      color: "cyber-blue"
+    },
+    {
+      id: 5,
+      title: "Introduction to Programming with MATLAB",
+      issuer: "Vanderbilt University (Coursera)",
+      date: "",
+      icon: <BookOpen size={24} />,
+      iconName: "MATLAB",
+      color: "cyber-purple"
+    },
+    {
       id: 1,
       title: "The Complete Python Bootcamp From Zero to Hero in Python",
       issuer: "Jose Portilla, Pierian Training",
@@ -77,42 +95,12 @@ const Certifications: React.FC = () => {
     },
     {
       id: 3,
-      title: "IEEE Student Paper Award",
-      description: "Outstanding research paper on 'Low-Power Wireless Sensor Networks'",
-      date: "2023",
+      title: "Featured/Trending Projects",
+      description: "My projects were featured and trending on the Instructables and Hackster.io Pages",
+      date: "2020",
       icon: <Medal size={24} />,
       iconName: "Research",
       color: "cyber-magenta",
-      category: "Academic"
-    },
-    {
-      id: 4,
-      title: "Hackathon Winner - TechFest 2023",
-      description: "Developed real-time health monitoring wearable device in 48 hours",
-      date: "2023",
-      icon: <Target size={24} />,
-      iconName: "Hackathon",
-      color: "cyber-purple",
-      category: "Competition"
-    },
-    {
-      id: 5,
-      title: "YouTube Creator Milestone",
-      description: "Reached 125K+ subscribers sharing electronics and engineering content",
-      date: "2024",
-      icon: <Globe size={24} />,
-      iconName: "Content Creation",
-      color: "cyber-red",
-      category: "Content"
-    },
-    {
-      id: 6,
-      title: "Dean's List Recognition",
-      description: "Consistent academic excellence with CGPA above 9.0",
-      date: "2022-2024",
-      icon: <BookOpen size={24} />,
-      iconName: "Academic Excellence",
-      color: "cyber-green",
       category: "Academic"
     }
   ];
@@ -236,17 +224,17 @@ const Certifications: React.FC = () => {
             </div>
             
             <div className="text-center holo-panel">
-              <div className="text-2xl font-orbitron font-bold neon-magenta mb-1">6+</div>
+              <div className="text-2xl font-orbitron font-bold neon-magenta mb-1">3+</div>
               <div className="font-mono text-sm text-gray-400">Awards</div>
             </div>
             
             <div className="text-center holo-panel">
-              <div className="text-2xl font-orbitron font-bold neon-yellow mb-1">125K+</div>
+              <div className="text-2xl font-orbitron font-bold neon-yellow mb-1">500+</div>
               <div className="font-mono text-sm text-gray-400">YouTube Subs</div>
             </div>
             
             <div className="text-center holo-panel">
-              <div className="text-2xl font-orbitron font-bold neon-purple mb-1">9.0+</div>
+              <div className="text-2xl font-orbitron font-bold neon-purple mb-1">8.2</div>
               <div className="font-mono text-sm text-gray-400">CGPA</div>
             </div>
           </motion.div>

@@ -33,8 +33,8 @@ const Header: React.FC = () => {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-cyber-dark/90 backdrop-blur-md py-3 shadow-lg shadow-cyber-blue/20 border-b border-cyber-blue/30' 
-          : 'bg-transparent py-5'
+          ? 'bg-cyber-dark/90 backdrop-blur-md py-2 md:py-3 shadow-lg shadow-cyber-blue/20 border-b border-cyber-blue/30' 
+          : 'bg-transparent py-3 md:py-5'
       }`}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -43,7 +43,7 @@ const Header: React.FC = () => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-2 md:gap-3 group"
         >
           <motion.div
             animate={{ 
@@ -57,20 +57,20 @@ const Header: React.FC = () => {
             }}
             className="relative"
           >
-            <Cpu className="text-cyber-blue group-hover:text-cyber-magenta transition-colors" size={32} />
+            <Cpu className="text-cyber-blue group-hover:text-cyber-magenta transition-colors" size={24} />
             <div className="absolute inset-0 bg-cyber-blue/20 rounded-full blur-md group-hover:bg-cyber-magenta/20 transition-colors"></div>
           </motion.div>
           <div>
-            <span className="font-orbitron text-xl font-bold neon-text group-hover:neon-magenta transition-all">
+            <span className="font-orbitron text-lg md:text-xl font-bold neon-text group-hover:neon-magenta transition-all">
               BuiltByLoyd
             </span>
-            <div className="text-xs font-mono text-cyber-blue/80 group-hover:text-cyber-magenta/80 transition-colors">
-              Electronics Engineer
+            <div className="text-xs font-mono text-cyber-blue/80 group-hover:text-cyber-magenta/80 transition-colors hidden sm:block">
+              Software Engineer
             </div>
           </div>
         </motion.a>
 
-        <nav className="hidden md:block">
+        <nav className="hidden lg:block">
           <ul className="flex space-x-1">
             {navItems.map((item, index) => (
               <motion.li 
@@ -81,7 +81,7 @@ const Header: React.FC = () => {
               >
                 <a 
                   href={item.href}
-                  className="group flex items-center gap-2 px-4 py-2 font-mono text-sm text-white hover:text-cyber-blue transition-all duration-300 relative overflow-hidden rounded-md"
+                  className="group flex items-center gap-2 px-3 md:px-4 py-2 font-mono text-sm text-white hover:text-cyber-blue transition-all duration-300 relative overflow-hidden rounded-md"
                 >
                   <motion.div
                     className="text-cyber-blue/60 group-hover:text-cyber-blue transition-colors"
@@ -104,7 +104,7 @@ const Header: React.FC = () => {
         </nav>
 
         <motion.button 
-          className="md:hidden text-white p-2 rounded-md hover:bg-cyber-blue/20 transition-colors"
+          className="lg:hidden text-white p-2 rounded-md hover:bg-cyber-blue/20 transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
@@ -125,7 +125,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-cyber-dark/95 backdrop-blur-lg border-t border-cyber-blue/30"
+            className="lg:hidden bg-cyber-dark/95 backdrop-blur-lg border-t border-cyber-blue/30"
           >
             <nav className="container mx-auto px-4 py-4">
               <ul className="flex flex-col space-y-2">

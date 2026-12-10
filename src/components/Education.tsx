@@ -1,6 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, GraduationCap } from "lucide-react";
+import sjecLogo from "./images/sjec.jpg";
+import pucLogo from "./images/puc.png";
+
 
 interface EducationItem {
   id: number;
@@ -27,7 +30,7 @@ const Education: React.FC = () => {
         "Active member of the robotics club",
       ],
       technologies: ["C", "Python", "Embedded C", "Microcontrollers"],
-      logo: "/src/components/images/sjec.jpg", // ensure this path is correct or move to /public/images/
+      logo: sjecLogo, // ensure this path is correct or move to /public/images/
     },
     {
       id: 2,
@@ -37,7 +40,7 @@ const Education: React.FC = () => {
       period: "2019 - 2021",
       description: ["Learned physics, chemistry, maths & biology"],
       technologies: ["Science"],
-      logo: "/src/components/images/puc.png",
+      logo: pucLogo,
     },
   ];
 

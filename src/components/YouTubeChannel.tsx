@@ -1,6 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Play, ThumbsUp, Users } from 'lucide-react';
+import channelAvatar from './images/loydytedited.webp'; // adjust relative path accordingly
+
+
 
 const YouTubeChannel: React.FC = () => {
   const videos = [
@@ -30,15 +33,6 @@ const YouTubeChannel: React.FC = () => {
       views: "15K",
       likes: "1.5K",
       duration: "12:18"
-    },
-    {
-      id: 4,
-      title: "Make your own IoT Based soil moisture sensor with arduino!!!",
-      thumbnail: "https://img.youtube.com/vi/NKY-yCzh5bQ/hqdefault.jpg",
-      url: "https://www.youtube.com/watch?v=NKY-yCzh5bQ&t=1s",
-      views: "6.3K",
-      likes: "750",
-      duration: "9:36"
     }
   ];
 
@@ -68,14 +62,16 @@ const YouTubeChannel: React.FC = () => {
                 <div className="absolute inset-0 bg-cyber-blue/30 animate-pulse"></div>
                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-cyber-blue shadow-md shrink-0">
   <img 
-    src="/src/components/images/loydytedited.jpg" 
-    alt="Channel Avatar"
-    className="w-full h-full object-cover"
-    loading="lazy"
-    onError={(e) => {
-      e.currentTarget.src = '/fallback-avatar.png'; // Add a fallback image in public folder if needed
-    }}
-  />
+  src={channelAvatar}
+  alt="Channel Avatar"
+  className="w-full h-full object-cover"
+  loading="lazy"
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.style.display = 'none';
+  }}
+/>
+
 </div>
 
               </div>
@@ -86,11 +82,11 @@ const YouTubeChannel: React.FC = () => {
                 <div className="flex gap-6">
                   <div className="flex items-center gap-2">
                     <Users className="text-cyber-blue" size={18} />
-                    <span className="font-mono text-sm">125K Subscribers</span>
+                    <span className="font-mono text-sm">500+ Subscribers</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Play className="text-cyber-magenta" size={18} />
-                    <span className="font-mono text-sm">50+ Videos</span>
+                    <span className="font-mono text-sm">10+ Videos</span>
                   </div>
                 </div>
               </div>

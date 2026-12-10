@@ -12,7 +12,17 @@ import {
   SiRos, 
   SiFigma,
   SiStmicroelectronics,
-  SiPlatformio
+  SiPlatformio,
+  SiClaude,
+  SiHomeassistant,
+  SiDocker,
+  SiAmazonwebservices,
+  SiGithubactions,
+  SiPytest,
+  SiMqtt,
+  SiEsphome,
+  SiFirebase,
+  SiCloudflare
 } from 'react-icons/si';
 import { 
   FaMicrochip, 
@@ -49,74 +59,102 @@ interface TechCategory {
 
 const Skills: React.FC = () => {
   const skillsList: Skill[] = [
-    { name: 'Circuit Design', icon: <TbCircuitResistor size={24} />, color: 'cyber-blue' },
-    { name: 'PCB Layout', icon: <PenTool size={24} />, color: 'cyber-magenta' },
-    { name: 'Embedded Systems', icon: <FaMicrochip size={24} />, color: 'cyber-yellow' },
-    { name: 'Bluetooth/BLE', icon: <FaBluetooth size={24} />, color: 'cyber-purple' },
-    { name: 'RF Engineering', icon: <Radio size={24} />, color: 'cyber-blue' },
-    { name: 'Power Electronics', icon: <Zap size={24} />, color: 'cyber-green' },
-    { name: 'IoT Development', icon: <FaWifi size={24} />, color: 'cyber-yellow' },
-    { name: 'Firmware Development', icon: <FaCode size={24} />, color: 'cyber-magenta' },
-    { name: 'FPGA Design', icon: <Server size={24} />, color: 'cyber-purple' },
-    { name: 'Mobile App Integration', icon: <Smartphone size={24} />, color: 'cyber-yellow' },
-    { name: 'Signal Processing', icon: <Gauge size={24} />, color: 'cyber-blue' },
-    { name: 'Hardware Security', icon: <Shield size={24} />, color: 'cyber-red' },
+    { name: 'Python (asyncio, pandas, NumPy)', icon: <FaCode size={24} />, color: 'cyber-blue' },
+    { name: 'LLM Integration (Claude API, MCP)', icon: <Brain size={24} />, color: 'cyber-magenta' },
+    { name: 'Prompt Engineering & LLM Evaluation', icon: <Brain size={24} />, color: 'cyber-purple' },
+    { name: 'Home Assistant Development', icon: <Server size={24} />, color: 'cyber-yellow' },
+    { name: 'Networking (TCP/IP, DNS, DHCP, MQTT)', icon: <Wifi size={24} />, color: 'cyber-green' },
+    { name: 'REST & WebSocket APIs, Webhooks', icon: <Terminal size={24} />, color: 'cyber-blue' },
+    { name: 'Docker & GitHub Actions CI/CD', icon: <Layers size={24} />, color: 'cyber-magenta' },
+    { name: 'AWS S3 & CloudFront (OTA Updates)', icon: <Database size={24} />, color: 'cyber-yellow' },
+    { name: 'pytest & Test Automation', icon: <Settings size={24} />, color: 'cyber-purple' },
+    { name: 'Embedded C/C++', icon: <TbCircuitResistor size={24} />, color: 'cyber-blue' },
+    { name: 'PCB Design', icon: <PenTool size={24} />, color: 'cyber-magenta' },
+    { name: 'STM32 / ESP32 / NodeMCU / Arduino Firmware Development', icon: <FaMicrochip size={24} />, color: 'cyber-yellow' },
+    { name: 'Raspberry Pi Development', icon: <FaMicrochip size={24} />, color: 'cyber-yellow' },
+    { name: 'UART, SPI, I2C Communication Protocols', icon: <FaBluetooth size={24} />, color: 'cyber-purple' },
+    { name: 'Real-Time Operating Systems (RTOS)', icon: <Radio size={24} />, color: 'cyber-blue' },
+    { name: 'Motor Control & PID Tuning', icon: <Zap size={24} />, color: 'cyber-green' },
+    { name: 'ROS2 (Robot Operating System)', icon: <FaWifi size={24} />, color: 'cyber-yellow' },
+    { name: 'IoT System Design & Prototyping', icon: <Server size={24} />, color: 'cyber-purple' },
+    { name: 'LoRa Communication Protocols', icon: <Smartphone size={24} />, color: 'cyber-yellow' },
+    { name: 'Git / GitHub (Version Control)', icon: <Gauge size={24} />, color: 'cyber-blue' },
+    { name: 'Linux (Basic CLI and Dev Tools)', icon: <Shield size={24} />, color: 'cyber-red' },
+    { name: 'Computer Vision Automation', icon: <Shield size={24} />, color: 'cyber-red' },
+    { name: 'NVIDIA Isaac Sim (Robotics simulation with Omniverse)', icon: <Zap size={24} />, color: 'cyber-green' },
+    { name: 'Film Making & Editing', icon: <Smartphone size={24} />, color: 'cyber-yellow' },
   ];
 
   const techCategories: TechCategory[] = [
     {
+      title: 'AI, Cloud & Smart Home',
+      color: 'cyber-green',
+      items: [
+        { name: 'Claude API', icon: <SiClaude size={32} />, color: 'cyber-magenta' },
+        { name: 'Home Assistant', icon: <SiHomeassistant size={32} />, color: 'cyber-blue' },
+        { name: 'ESPHome', icon: <SiEsphome size={32} />, color: 'cyber-yellow' },
+        { name: 'Docker', icon: <SiDocker size={32} />, color: 'cyber-blue' },
+        { name: 'AWS', icon: <SiAmazonwebservices size={32} />, color: 'cyber-yellow' },
+        { name: 'GitHub Actions', icon: <SiGithubactions size={32} />, color: 'cyber-purple' },
+        { name: 'pytest', icon: <SiPytest size={32} />, color: 'cyber-green' },
+        { name: 'MQTT', icon: <SiMqtt size={32} />, color: 'cyber-magenta' },
+        { name: 'Firebase', icon: <SiFirebase size={32} />, color: 'cyber-red' },
+        { name: 'Cloudflare', icon: <SiCloudflare size={32} />, color: 'cyber-yellow' }
+      ]
+    },
+    {
       title: 'Hardware Designing Tools',
       color: 'cyber-blue',
       items: [
-        { name: 'Altium Designer', icon: <SiAltiumdesigner size={20} />, color: 'cyber-blue' },
-        { name: 'KiCad', icon: <TbCircuitCapacitor size={20} />, color: 'cyber-magenta' },
-        { name: 'Cadence Virtuoso', icon: <TbCircuitInductor size={20} />, color: 'cyber-purple' }
+        { name: 'Altium Designer', icon: <SiAltiumdesigner size={32} />, color: 'cyber-blue' },
+        { name: 'KiCad', icon: <TbCircuitCapacitor size={32} />, color: 'cyber-magenta' },
+        { name: 'Cadence Virtuoso', icon: <TbCircuitInductor size={32} />, color: 'cyber-purple' }
       ]
     },
     {
       title: 'Platforms & Microcontrollers',
       color: 'cyber-magenta',
       items: [
-        { name: 'STM32', icon: <SiStmicroelectronics size={20} />, color: 'cyber-blue' },
-        { name: 'Arduino', icon: <SiArduino size={20} />, color: 'cyber-green' },
-        { name: 'Raspberry Pi', icon: <SiRaspberrypi size={20} />, color: 'cyber-red' },
-        { name: 'ESP32', icon: <SiEspressif size={20} />, color: 'cyber-yellow' },
-        { name: 'NodeMCU', icon: <FaWifi size={20} />, color: 'cyber-purple' },
-        { name: 'IoT & Embedded Systems', icon: <FaMicrochip size={20} />, color: 'cyber-magenta' }
+        { name: 'STM32', icon: <SiStmicroelectronics size={32} />, color: 'cyber-blue' },
+        { name: 'Arduino', icon: <SiArduino size={32} />, color: 'cyber-green' },
+        { name: 'Raspberry Pi', icon: <SiRaspberrypi size={32} />, color: 'cyber-red' },
+        { name: 'ESP32', icon: <SiEspressif size={32} />, color: 'cyber-yellow' },
+        { name: 'NodeMCU', icon: <FaWifi size={32} />, color: 'cyber-purple' },
+        { name: 'IoT & Embedded Systems', icon: <FaMicrochip size={32} />, color: 'cyber-magenta' }
       ]
     },
     {
       title: 'Simulation Tools',
       color: 'cyber-yellow',
       items: [
-        { name: 'LTSpice', icon: <Activity size={20} />, color: 'cyber-blue' },
-        { name: 'Multisim', icon: <BarChart3 size={20} />, color: 'cyber-green' },
-        { name: 'Gazebo', icon: <Cog size={20} />, color: 'cyber-purple' },
-        { name: 'RViz', icon: <Eye size={20} />, color: 'cyber-yellow' }
+        { name: 'LTSpice', icon: <Activity size={32} />, color: 'cyber-blue' },
+        { name: 'Multisim', icon: <BarChart3 size={32} />, color: 'cyber-green' },
+        { name: 'Gazebo', icon: <Cog size={32} />, color: 'cyber-purple' },
+        { name: 'RViz', icon: <Eye size={32} />, color: 'cyber-yellow' }
       ]
     },
     {
       title: 'Software',
       color: 'cyber-purple',
       items: [
-        { name: 'ROS2', icon: <SiRos size={20} />, color: 'cyber-blue' },
-        { name: 'Python', icon: <SiPython size={20} />, color: 'cyber-yellow' },
-        { name: 'Embedded C/C++', icon: <SiCplusplus size={20} />, color: 'cyber-magenta' },
-        { name: 'Linux', icon: <SiLinux size={20} />, color: 'cyber-green' },
-        { name: 'Computer Vision', icon: <FaEye size={20} />, color: 'cyber-purple' },
-        { name: 'Machine Learning', icon: <FaBrain size={20} />, color: 'cyber-red' },
-        { name: 'MS Excel', icon: <FileCode size={20} />, color: 'cyber-blue' },
-        { name: 'FIGMA', icon: <SiFigma size={20} />, color: 'cyber-magenta' }
+        { name: 'ROS2', icon: <SiRos size={32} />, color: 'cyber-blue' },
+        { name: 'Python', icon: <SiPython size={32} />, color: 'cyber-yellow' },
+        { name: 'Embedded C/C++', icon: <SiCplusplus size={32} />, color: 'cyber-magenta' },
+        { name: 'Linux', icon: <SiLinux size={32} />, color: 'cyber-green' },
+        { name: 'Computer Vision', icon: <FaEye size={32} />, color: 'cyber-purple' },
+        { name: 'Machine Learning', icon: <FaBrain size={32} />, color: 'cyber-red' },
+        { name: 'MS Excel', icon: <FileCode size={32} />, color: 'cyber-blue' },
+        { name: 'FIGMA', icon: <SiFigma size={32} />, color: 'cyber-magenta' }
       ]
     },
     {
       title: 'Development Tools',
       color: 'cyber-green',
       items: [
-        { name: 'STM32CubeIDE', icon: <SiStmicroelectronics size={20} />, color: 'cyber-blue' },
-        { name: 'PlatformIO', icon: <SiPlatformio size={20} />, color: 'cyber-purple' },
-        { name: 'Arduino IDE', icon: <SiArduino size={20} />, color: 'cyber-green' },
-        { name: 'Thonny', icon: <SiPython size={20} />, color: 'cyber-yellow' }
+        { name: 'STM32CubeIDE', icon: <SiStmicroelectronics size={32} />, color: 'cyber-blue' },
+        { name: 'PlatformIO', icon: <SiPlatformio size={32} />, color: 'cyber-purple' },
+        { name: 'Arduino IDE', icon: <SiArduino size={32} />, color: 'cyber-green' },
+        { name: 'Thonny', icon: <SiPython size={32} />, color: 'cyber-yellow' }
       ]
     }
   ];
@@ -250,7 +288,7 @@ const Skills: React.FC = () => {
                   viewport={{ once: true }}
                   className="holo-panel"
                 >
-                  <h4 className={`font-orbitron text-lg font-bold mb-4 text-${category.color} text-left flex items-center gap-2`}>
+                  <h4 className={`font-orbitron text-lg font-bold mb-6 text-${category.color} text-left flex items-center gap-2`}>
                     <motion.div
                       animate={{ 
                         rotate: [0, 360],
@@ -268,7 +306,7 @@ const Skills: React.FC = () => {
                   </h4>
                   
                   <motion.div 
-                    className="flex flex-wrap gap-3"
+                    className="flex flex-wrap gap-4"
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
@@ -281,7 +319,7 @@ const Skills: React.FC = () => {
                         whileHover={{ 
                           scale: 1.1,
                           rotateY: 15,
-                          boxShadow: `0 0 15px ${
+                          boxShadow: `0 0 20px ${
                             item.color === 'cyber-blue' ? '#00FFFF' :
                             item.color === 'cyber-magenta' ? '#FF00FF' :
                             item.color === 'cyber-yellow' ? '#FFD300' :
@@ -290,7 +328,7 @@ const Skills: React.FC = () => {
                             '#FF0033'
                           }`
                         }}
-                        className={`group relative px-4 py-3 bg-${category.color}/10 border border-${category.color}/30 rounded-md font-mono text-sm text-${category.color} hover:bg-${category.color}/20 transition-all duration-300 cursor-pointer overflow-hidden`}
+                        className={`group relative px-6 py-4 bg-${category.color}/10 border border-${category.color}/30 rounded-md font-mono text-sm text-${category.color} hover:bg-${category.color}/20 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col items-center gap-3 min-w-[140px]`}
                       >
                         {/* Animated background effect */}
                         <motion.div
@@ -305,9 +343,9 @@ const Skills: React.FC = () => {
                           }}
                         />
                         
-                        <div className="relative flex items-center gap-2">
+                        <div className="relative flex flex-col items-center gap-3">
                           <motion.div
-                            className={`text-${item.color}`}
+                            className={`text-${item.color} flex items-center justify-center w-12 h-12`}
                             animate={{ 
                               rotate: [0, 5, -5, 0],
                             }}
@@ -320,7 +358,7 @@ const Skills: React.FC = () => {
                           >
                             {item.icon}
                           </motion.div>
-                          <span className="relative z-10">{item.name}</span>
+                          <span className="relative z-10 text-center font-semibold">{item.name}</span>
                         </div>
                         
                         {/* Pulse effect on hover */}

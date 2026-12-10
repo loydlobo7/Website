@@ -1,21 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, Download, Mail, Github, Linkedin, Youtube, Instagram, Twitter, ExternalLink } from 'lucide-react';
+import { ChevronDown, Download, Mail, Github, Linkedin, Youtube, Instagram } from 'lucide-react';
+import { SiInstructables, SiHackaday, SiHackster, SiX } from 'react-icons/si';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative h-screen flex items-center justify-center overflow-hidden px-4">
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cyber-darker">
-          <div className="absolute inset-0" style={{
-            background: `
-              linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px),
-              linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: '50px 50px',
-            animation: 'moveGrid 20s linear infinite'
-          }}></div>
-          
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px)
+              `,
+              backgroundSize: '50px 50px',
+              animation: 'moveGrid 20s linear infinite'
+            }}
+          ></div>
+
           {Array.from({ length: 20 }).map((_, i) => (
             <div
               key={i}
@@ -39,146 +43,152 @@ const Hero: React.FC = () => {
           className="text-center"
         >
           <h2 className="font-mono text-cyber-magenta mb-2">
-            <span className="inline-block border border-cyber-magenta px-4 py-1 glitch-text-subtle">ELECTRONICS ENGINEER</span>
+            <span className="inline-block border border-cyber-magenta px-3 md:px-4 py-1 glitch-text-subtle text-sm md:text-base">
+              SOFTWARE ENGINEER | AI &amp; IoT
+            </span>
           </h2>
-          
-          <h1 className="font-orbitron text-5xl md:text-7xl font-bold mt-4 mb-6 text-center">
+
+          <h1 className="font-orbitron text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 mb-6 text-center">
             <div className="glitch-stack" aria-label="LOYD LOBO">
               <span className="glitch-text block" data-text="LOYD LOBO">LOYD LOBO</span>
               <span className="glitch-text block" data-text="LOYD LOBO">LOYD LOBO</span>
               <span className="glitch-text block" data-text="LOYD LOBO">LOYD LOBO</span>
             </div>
-            <span className="neon-text glitch-text-subtle block mt-2">FUTURE TECH INNOVATOR</span>
+            <span className="neon-text glitch-text-subtle block mt-2 text-lg sm:text-xl md:text-2xl lg:text-3xl">FUTURE TECH INNOVATOR</span>
           </h1>
-          
-          <p className="font-mono text-lg md:text-xl max-w-2xl mx-auto mb-8 text-gray-300">
-            Designing the <span className="neon-magenta">circuits</span> and <span className="neon-yellow">systems</span> of tomorrow's technology, today.
+
+          <p className="font-mono text-sm md:text-lg lg:text-xl max-w-2xl mx-auto mb-8 text-gray-300 px-4">
+            Building <span className="neon-text">AI-powered smart homes</span> by day, and robots <span className="neon-magenta">no one asked for</span> by night.
           </p>
-          
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8 px-4">
             <motion.a
-              href="/resume.pdf"
+              href="/Loyd_Lobo_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               download
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="neon-border bg-cyber-blue/10 px-8 py-3 font-orbitron transition-all hover:bg-cyber-blue/20 flex items-center gap-2"
+              className="neon-border bg-cyber-blue/10 px-6 md:px-8 py-3 font-orbitron text-sm md:text-base transition-all hover:bg-cyber-blue/20 flex items-center justify-center gap-2"
             >
-              <Download size={20} />
-              DOWNLOAD CV
+              <Download size={18} />
+              DOWNLOAD / VIEW CV
             </motion.a>
 
             <motion.a
               href="#projects"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="border border-cyber-magenta px-8 py-3 font-orbitron transition-all hover:bg-cyber-magenta/20"
+              className="border border-cyber-magenta px-6 md:px-8 py-3 font-orbitron text-sm md:text-base transition-all hover:bg-cyber-magenta/20"
               style={{ boxShadow: '0 0 5px #FF00FF, inset 0 0 5px #FF00FF' }}
             >
               VIEW PROJECTS
             </motion.a>
           </div>
 
-          <div className="flex justify-center gap-6 mb-8">
+          <div className="flex justify-center gap-3 md:gap-6 mb-8 flex-wrap px-4">
             <motion.a
-              href="mailto:contact@loydlobo.com"
+              href="https://mail.google.com/mail/?view=cm&to=lloydlobo7@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-blue hover:text-cyber-blue/80 transition-colors"
               title="Email"
             >
-              <Mail size={24} />
+              <Mail size={20} />
             </motion.a>
             <motion.a
-              href="https://github.com/loydlobo"
+              href="https://github.com/loydlobo7"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-magenta hover:text-cyber-magenta/80 transition-colors"
               title="GitHub"
             >
-              <Github size={24} />
+              <Github size={20} />
             </motion.a>
             <motion.a
-              href="https://linkedin.com/in/loydlobo"
+              href="https://www.linkedin.com/in/loydlobo/"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-yellow hover:text-cyber-yellow/80 transition-colors"
               title="LinkedIn"
             >
-              <Linkedin size={24} />
+              <Linkedin size={20} />
             </motion.a>
             <motion.a
-              href="https://youtube.com/@loydlobo"
+              href="https://www.youtube.com/@BuiltByLoyd"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-red hover:text-cyber-red/80 transition-colors"
               title="YouTube"
             >
-              <Youtube size={24} />
+              <Youtube size={20} />
             </motion.a>
             <motion.a
-              href="https://instagram.com/loydlobo"
+              href="https://www.instagram.com/loyd.lobo?utm_source=qr&igsh=MW5xbHJsc3kzM2wwZg=="
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-purple hover:text-cyber-purple/80 transition-colors"
               title="Instagram"
             >
-              <Instagram size={24} />
+              <Instagram size={20} />
             </motion.a>
             <motion.a
-              href="https://twitter.com/loydlobo"
+              href="https://x.com/Loydlobo18?t=uyKC0T5SzeL7xC7Cn86F4A&s=0"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-blue hover:text-cyber-blue/80 transition-colors"
-              title="Twitter"
+              title="X (Twitter)"
             >
-              <Twitter size={24} />
+              <SiX size={20} />
             </motion.a>
             <motion.a
-              href="https://www.instructables.com/member/loydlobo"
+              href="https://www.instructables.com/member/Dynamic+Innovator/"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-yellow hover:text-cyber-yellow/80 transition-colors"
               title="Instructables"
             >
-              <ExternalLink size={24} />
+              <SiInstructables size={22} />
             </motion.a>
             <motion.a
-              href="https://hackaday.io/loydlobo"
+              href="https://hackaday.io/DynamicInnovator7"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-magenta hover:text-cyber-magenta/80 transition-colors"
               title="Hackaday"
             >
-              <ExternalLink size={24} />
+              <SiHackaday size={20} />
             </motion.a>
             <motion.a
-              href="https://www.hackster.io/loydlobo"
+              href="https://www.hackster.io/BuiltByLoyd"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="text-cyber-purple hover:text-cyber-purple/80 transition-colors"
               title="Hackster.io"
             >
-              <ExternalLink size={24} />
+              <SiHackster size={20} />
             </motion.a>
           </div>
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
+        className="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
       >
-        <p className="font-mono text-sm mb-2 text-cyber-blue/80">Scroll Down</p>
-        <ChevronDown className="text-cyber-blue animate-bounce" size={24} />
+        <p className="font-mono text-xs md:text-sm mb-2 text-cyber-blue/80">Scroll Down</p>
+        <ChevronDown className="text-cyber-blue animate-bounce" size={20} />
       </motion.div>
     </section>
   );

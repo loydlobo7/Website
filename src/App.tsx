@@ -56,7 +56,7 @@ function App() {
       </motion.main>
       
       <footer className="border-t border-cyber-blue/20 py-6 text-center text-sm text-cyber-blue/60">
-        <p>© 2025 | Designed & Developed By Loyd Lobo (@BuiltByLoyd)</p>
+        <p>© 2026 | Designed & Developed By Loyd Lobo</p>
       </footer>
     </div>
   );
