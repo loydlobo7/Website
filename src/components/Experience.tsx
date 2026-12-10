@@ -4,6 +4,7 @@ import { Calendar, MapPin, Briefcase as BriefcaseBusiness } from 'lucide-react';
 import ukshatiLogo from "./images/ukshati copy.jpg";
 import nitkLogo from "./images/nitk3.jpg";
 import terrorbullLogo from "./images/terrorbull.png";
+import casabotLogo from "./images/casabot.png";
 
 
 interface ExperienceItem {
@@ -31,7 +32,8 @@ const Experience: React.FC = () => {
         "Built zero-touch onboarding: gateways set up admin, voice and 7 integrations on first boot",
         "Bundled 7 third-party smart home integrations (Loxone, Tuya, Frigate and more) with repeatable update scripts"
       ],
-      technologies: ["Python", "Claude API", "Home Assistant", "Docker", "AWS", "ESPHome"]
+      technologies: ["Python", "Claude API", "Home Assistant", "Docker", "AWS", "ESPHome"],
+      logo: casabotLogo
     },
     {
       id: 1,
