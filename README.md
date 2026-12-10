@@ -3,7 +3,7 @@
 The personal portfolio of **Loyd Lobo**, Software Engineer (Applied AI, Automation, IoT and Smart Home).
 
 **Live site:** [builtbyloyd.netlify.app](https://builtbyloyd.netlify.app/)
-**Current release:** [v2.0.0](https://github.com/loydlobo7/Website/releases/tag/v2.0.0)
+**Current release:** [v2.0.1](https://github.com/loydlobo7/Website/releases/tag/v2.0.1)
 
 ![Portfolio projects section](docs/screenshot.png)
 
@@ -67,56 +67,151 @@ All content lives in plain arrays at the top of each component, so most updates 
 
 New images go in `src/components/images/` and are imported at the top of the component, for example `import myImage from './images/my-image.jpg';`.
 
-## Deploy
+## Workflow: from code change to live site
 
-The site is hosted on **Netlify** and deployed manually with Netlify Drop:
+All commands are for **PowerShell**, run inside the project folder:
 
-1. `npm run build`
-2. Netlify: open the site, go to **Deploys**, and drag the `dist` folder onto the drop area.
+```powershell
+cd "D:\Personal Projects\Website"
+```
 
-## Release process
+### First-time setup (once per computer)
 
-Versions follow [semantic versioning](https://semver.org/): **MAJOR.MINOR.PATCH**.
+```powershell
+git clone https://github.com/loydlobo7/Website.git
+cd Website
+npm install          # install dependencies
+gh auth login        # sign in to GitHub CLI (needed for releases)
+```
+
+### Step 1. Make and test the change
+
+```powershell
+git pull                 # get the latest code first
+npm run dev              # open http://localhost:5173, edit files, the page reloads by itself
+```
+
+Stop the dev server with `Ctrl + C` when done, then check the production build:
+
+```powershell
+npm run build            # must finish with "built in ..." and no errors
+npm run preview          # open http://localhost:4173 and click through every section
+```
+
+Check: no broken images, links open the right pages, the CV button works, and the mobile view looks right (browser dev tools, `F12`, phone icon).
+
+### Step 2. Choose: quick update or release
+
+| Situation | Do |
+| --- | --- |
+| README or docs only, nothing on the website changes | **Quick update** (Step 3 only, no deploy) |
+| Anything visible on the website changes | **Release** (Steps 3 to 7) |
+
+### Step 3. Commit and push
+
+```powershell
+git status                               # see what changed
+git add -A                               # stage everything (zips are ignored)
+git commit -m "feat: add new project"    # describe the change
+git push
+```
+
+Commit message prefixes:
+
+| Prefix | Use for |
+| --- | --- |
+| `feat:` | new content or feature |
+| `fix:` | correcting something broken or wrong |
+| `docs:` | README or documentation only |
+| `chore:` | version bumps, cleanup |
+
+### Step 4. Bump the version (before tagging)
+
+Pick the new number using semantic versioning, **MAJOR.MINOR.PATCH**:
 
 | Change | Example | Bump |
 | --- | --- | --- |
-| Typo, broken link | fix a project link | PATCH: 2.0.0 to 2.0.1 |
-| New content or feature | add a project, YouTube auto-feed | MINOR: 2.0.0 to 2.1.0 |
-| Redesign | new layout or theme | MAJOR: 2.0.0 to 3.0.0 |
+| Small fix | typo, broken link, missing logo | PATCH: 2.0.1 to 2.0.2 |
+| New content or feature | new project, new section, YouTube auto-feed | MINOR: 2.0.1 to 2.1.0 |
+| Redesign | new layout or theme | MAJOR: 2.0.1 to 3.0.0 |
 
-Steps (PowerShell):
+1. In `package.json`, change `"version"` to the new number.
+2. In this README, update **Current release** at the top and add a row to **Release history**.
+3. Commit with the **same** version number:
 
 ```powershell
-# 1. commit the work
-git add -A
-git commit -m "feat: describe the change"
-git push
-
-# 2. bump "version" in package.json, then
 git commit -am "chore: release v2.1.0"
 git push
+```
 
-# 3. tag the release
+### Step 5. Tag the release
+
+```powershell
 git tag -a v2.1.0 -m "Portfolio v2.1.0"
-git push origin v2.1.0
+git push origin v2.1.0     # a normal git push does not send tags
+```
 
-# 4. build and package
+### Step 6. Build, package and publish the GitHub release
+
+```powershell
 npm run build
 Compress-Archive -Path dist\* -DestinationPath portfolio-v2.1.0.zip
-
-# 5. publish the release with the zip attached
-gh release create v2.1.0 portfolio-v2.1.0.zip --title "v2.1.0" --generate-notes
-
-# 6. deploy dist/ with Netlify Drop, then remove the local zip
+gh release create v2.1.0 portfolio-v2.1.0.zip --title "v2.1.0" --notes "Short description of what changed."
 Remove-Item portfolio-v2.1.0.zip
 ```
 
-Each release keeps the exact files that were live. To roll back, download an older release's zip, unzip it, and drag the folder into Netlify.
+Or on the website: **Releases**, **Draft a new release**, choose the tag, add a title and notes, attach the zip, **Publish release**.
+
+### Step 7. Deploy to Netlify (Netlify Drop)
+
+1. Sign in at [app.netlify.com](https://app.netlify.com) with the account that owns **builtbyloyd**.
+2. Open the site, then the **Deploys** tab.
+3. Drag the **`dist`** folder (not the project folder, not the zip) onto the box that says *drag and drop your site output folder here*.
+4. Wait for the deploy to show **Published** (under a minute).
+5. Open [builtbyloyd.netlify.app](https://builtbyloyd.netlify.app/) and press `Ctrl + F5` to bypass the cache. Check that the change is live.
+
+### Step 8. Verify
+
+```powershell
+git status                                   # "nothing to commit, working tree clean"
+git log --oneline -3                         # your commits are on top
+git tag                                      # the new tag is listed
+gh release view v2.1.0                       # release exists, zip attached
+```
+
+### Quick reference (full release in one go)
+
+```powershell
+cd "D:\Personal Projects\Website"
+npm run build; npm run preview                     # test, then Ctrl + C
+git add -A; git commit -m "feat: describe the change"; git push
+# edit version in package.json and README release history, then:
+git commit -am "chore: release v2.1.0"; git push
+git tag -a v2.1.0 -m "Portfolio v2.1.0"; git push origin v2.1.0
+npm run build
+Compress-Archive -Path dist\* -DestinationPath portfolio-v2.1.0.zip
+gh release create v2.1.0 portfolio-v2.1.0.zip --title "v2.1.0" --notes "What changed"
+Remove-Item portfolio-v2.1.0.zip
+# drag dist into Netlify Deploys
+```
+
+### Fixing mistakes
+
+| Problem | Fix |
+| --- | --- |
+| Typo in a release title or notes | `gh release edit v2.1.0 --title "v2.1.0" --notes "New notes"` |
+| Forgot to bump `package.json` | Bump it, commit and push. Do not move the tag. |
+| Tagged the wrong commit, release **not** published yet | `git tag -d v2.1.0`, then `git push origin --delete v2.1.0`, then tag again |
+| A release went out with a bug | Fix it and publish a new PATCH release. Never reuse a version number. |
+| Live site is broken | Download the previous release's zip from GitHub, unzip it, and drag that folder into Netlify Deploys. Or in Netlify **Deploys**, open an older deploy and click **Publish deploy**. |
+| `npm run build` fails | Read the first error line; it names the file and line. Fix, then build again. |
+| `gh` says not logged in | `gh auth login` |
 
 ## Release history
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| [v2.0.1](https://github.com/loydlobo7/Website/releases/tag/v2.0.1) | 10 Dec 2026 | CASABOT logo in the experience section |
 | [v2.0.0](https://github.com/loydlobo7/Website/releases/tag/v2.0.0) | 10 Dec 2026 | Software engineer focus; CASABOT experience; open source projects (HeadCount, Home Assistant PR); AI, cloud and networking skills; new photo; CV hosted on the site |
 
 ## Contact
