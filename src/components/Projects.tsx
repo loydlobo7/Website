@@ -44,12 +44,12 @@ const Projects: React.FC = () => {
     {
       id: 11,
       title: "Home Assistant Core Contribution: Arabic Voice Follow-up",
-      description: "Open source fix so the Home Assistant voice assistant keeps listening after Arabic questions",
-      image: "https://opengraph.githubassets.com/1/home-assistant/core/pull/197536",
+      description: "Merged open source fix so the Home Assistant voice assistant keeps listening after Arabic questions",
+      image: "https://opengraph.githubassets.com/merged/home-assistant/core/pull/197536",
       tags: ['open-source', 'ai'],
       link: "https://github.com/home-assistant/core/pull/197536",
       source: "https://github.com/home-assistant/core/pull/197536/files",
-      details: "Home Assistant keeps the microphone open when the assistant's reply ends with a question, so the user can answer without the wake word. It did not recognise the Arabic question mark, so Arabic conversations always ended after a question. I found this while supporting Arabic-speaking users, fixed it with a parametrised multi-language test, and submitted it upstream as PR #197536. It passed all 46 CI checks and is in review."
+      details: "Home Assistant keeps the microphone open when the assistant's reply ends with a question, so the user can answer without the wake word. It did not recognise the Arabic question mark, so Arabic conversations always ended after a question. I found this while supporting Arabic-speaking users, fixed it with a parametrised multi-language test, and submitted it upstream as PR #197536. It passed all 46 CI checks, was reviewed and merged by the Home Assistant core team, and ships in Home Assistant 2026.12.3."
     },
     {
       id: 12,
