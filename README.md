@@ -3,7 +3,7 @@
 The personal portfolio of **Loyd Lobo**, Software Engineer (Applied AI, Automation, IoT and Smart Home).
 
 **Live site:** [builtbyloyd.netlify.app](https://builtbyloyd.netlify.app/)
-**Current release:** [v2.0.1](https://github.com/loydlobo7/Website/releases/tag/v2.0.1)
+**Current release:** [v2.0.2](https://github.com/loydlobo7/Website/releases/tag/v2.0.1)
 
 ![Portfolio projects section](docs/screenshot.png)
 
