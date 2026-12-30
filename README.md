@@ -162,13 +162,17 @@ Remove-Item portfolio-v2.1.0.zip
 
 Or on the website: **Releases**, **Draft a new release**, choose the tag, add a title and notes, attach the zip, **Publish release**.
 
-### Step 7. Deploy to Netlify (Netlify Drop)
+### Step 7. Deploy to Netlify (automatic)
 
-1. Sign in at [app.netlify.com](https://app.netlify.com) with the account that owns **builtbyloyd**.
-2. Open the site, then the **Deploys** tab.
-3. Drag the **`dist`** folder (not the project folder, not the zip) onto the box that says *drag and drop your site output folder here*.
-4. Wait for the deploy to show **Published** (under a minute).
-5. Open [builtbyloyd.netlify.app](https://builtbyloyd.netlify.app/) and press `Ctrl + F5` to bypass the cache. Check that the change is live.
+The repo is linked to Netlify, so **every push to `main` deploys the site**. Netlify runs `npm run build` and publishes `dist`. There is nothing to upload.
+
+1. Push your commit (`git push`).
+2. In [app.netlify.com](https://app.netlify.com), open **builtbyloyd**, then **Deploys**. The newest deploy shows **Building**, then **Published** (one to two minutes).
+3. Open [builtbyloyd.netlify.app](https://builtbyloyd.netlify.app/) and press `Ctrl + F5` to bypass the cache. Check that the change is live.
+
+If a deploy shows **Failed**, open it and read the build log; it is usually the same error `npm run build` gives on your PC. Netlify build settings: branch `main`, build command `npm run build`, publish directory `dist`.
+
+Manual fallback (Netlify Drop): run `npm run build` and drag the **`dist`** folder onto the **Deploys** tab.
 
 ### Step 8. Verify
 
