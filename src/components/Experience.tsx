@@ -22,12 +22,12 @@ const Experience: React.FC = () => {
   const experiences: ExperienceItem[] = [
     {
       id: 0,
-      title: "Software Engineer (Embedded Engineer)",
+      title: "Embedded Engineer",
       company: "CASABOT",
-      period: "AUG:2025 - Present",
+      period: "AUG:2025 - DEC:2026",
       description: [
         "Cut LLM token use by 86% (14,046 to 2,022 per check) at identical accuracy by calling the Claude API directly; proven in a 76-call A/B test",
-        "Built 21 AI-learned automation types in Python and pandas for an on-device habit-learning engine; wrote 92% of its tests",
+        "Added 21 automation types to an on-device habit-learning engine (Python, pandas) using rule-based pattern detection on usage history; wrote 92% of its tests",
         "Led a safety review of AI-generated automations, fixing 6 unsafe templates and a data-loss defect",
         "Built zero-touch onboarding: gateways set up admin, voice and 7 integrations on first boot",
         "Bundled 7 third-party smart home integrations (Loxone, Tuya, Frigate and more) with repeatable update scripts"

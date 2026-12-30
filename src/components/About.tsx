@@ -49,11 +49,11 @@ const About: React.FC = () => {
               <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-cyber-blue opacity-80"></div>
               
               <p className="font-mono text-sm md:text-lg mb-4 md:mb-6 leading-relaxed glitch-text-subtle">
-                I'm a <span className="neon-text">software engineer</span> building AI-powered smart home software at CASABOT, with a background in electronics engineering. My journey began with dismantling old devices to understand their inner workings, which evolved into designing systems that merge hardware, software and AI.
+                I'm a <span className="neon-text">software engineer</span> focused on IoT and smart home systems, with a background in electronics engineering. Until December 2026 I built smart home software and device firmware at CASABOT in Dubai. My journey began with dismantling old devices to understand their inner workings, which evolved into designing systems that merge hardware, software and AI.
               </p>
               
               <p className="font-mono text-sm md:text-lg mb-4 md:mb-6 leading-relaxed glitch-text-subtle">
-                I work across <span className="neon-yellow">Python</span>, <span className="neon-magenta">LLMs (Claude API, MCP)</span>, <span className="neon-purple">Home Assistant and IoT</span>, firmware and cloud updates, and I contribute to <span className="neon-text">open source</span>. I bring ideas to life through careful engineering and creative problem-solving.
+                I work across <span className="neon-yellow">Python</span>, <span className="neon-purple">IoT and smart home (Zigbee, Matter, ESPHome)</span>, embedded firmware, OTA updates and <span className="neon-magenta">LLM integration</span>, and I contribute to <span className="neon-text">open source</span>. I bring ideas to life through careful engineering and creative problem-solving.
               </p>
               
               <p className="font-mono text-sm md:text-lg leading-relaxed glitch-text-subtle">
@@ -74,7 +74,7 @@ const About: React.FC = () => {
               
               <div className="mt-4 bg-cyber-yellow/10 border border-cyber-yellow/30 rounded px-3 md:px-4 py-2">
                 <span className="block text-xs md:text-sm text-cyber-yellow/80">Focus Areas</span>
-                <span className="font-mono text-sm md:text-base">Applied AI & LLMs, Automation, IoT & Smart Home, Embedded Systems, Networking, Computer Vision</span>
+                <span className="font-mono text-sm md:text-base">IoT & Smart Home, Embedded Systems, Python, Automation, LLM Integration, Computer Vision</span>
               </div>
             </div>
           </div>

@@ -53,13 +53,13 @@ const Projects: React.FC = () => {
     },
     {
       id: 12,
-      title: "AI Habit-Learning Automations (CASABOT)",
-      description: "On-device AI that learns household routines and suggests automations for approval",
+      title: "Habit-Learning Automations (CASABOT)",
+      description: "On-device engine that detects household routines and suggests automations for approval",
       image: "",
       badge: "AI",
       tags: ['ai', 'iot'],
       link: "#",
-      details: "At CASABOT I built 21 AI-learned automation types (lighting, climate, shading, security, bedtime) in Python and pandas for an on-device habit-learning engine, and wrote 92% of its tests. I cut the LLM verification cost by 86% (14,046 to 2,022 input tokens per check) at identical accuracy by calling the Claude API directly, proven in a 76-call A/B test, and built a detector so the AI learns only from people, not from timers."
+      details: "At CASABOT I added 21 automation types (lighting, climate, shading, security, bedtime) to an on-device habit-learning engine in Python and pandas, using rule-based pattern detection on usage history, and wrote 92% of its tests. I cut the LLM verification cost by 86% (14,046 to 2,022 input tokens per check) at identical accuracy by calling the Claude API directly, proven in a 76-call A/B test, and built a detector so the engine learns only from people, not from timers."
     },
     {
       id: 13,

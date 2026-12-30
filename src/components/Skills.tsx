@@ -20,6 +20,8 @@ import {
   SiGithubactions,
   SiPytest,
   SiMqtt,
+  SiZigbee,
+  SiNodered,
   SiEsphome,
   SiFirebase,
   SiCloudflare
@@ -30,7 +32,6 @@ import {
   FaBluetooth, 
   FaCode, 
   FaEye, 
-  FaBrain, 
   FaChartBar 
 } from 'react-icons/fa';
 import { 
@@ -87,7 +88,7 @@ const Skills: React.FC = () => {
 
   const techCategories: TechCategory[] = [
     {
-      title: 'AI, Cloud & Smart Home',
+      title: 'IoT, Cloud & Smart Home',
       color: 'cyber-green',
       items: [
         { name: 'Claude API', icon: <SiClaude size={32} />, color: 'cyber-magenta' },
@@ -98,6 +99,8 @@ const Skills: React.FC = () => {
         { name: 'GitHub Actions', icon: <SiGithubactions size={32} />, color: 'cyber-purple' },
         { name: 'pytest', icon: <SiPytest size={32} />, color: 'cyber-green' },
         { name: 'MQTT', icon: <SiMqtt size={32} />, color: 'cyber-magenta' },
+        { name: 'Zigbee', icon: <SiZigbee size={32} />, color: 'cyber-red' },
+        { name: 'Node-RED', icon: <SiNodered size={32} />, color: 'cyber-red' },
         { name: 'Firebase', icon: <SiFirebase size={32} />, color: 'cyber-red' },
         { name: 'Cloudflare', icon: <SiCloudflare size={32} />, color: 'cyber-yellow' }
       ]
@@ -142,7 +145,6 @@ const Skills: React.FC = () => {
         { name: 'Embedded C/C++', icon: <SiCplusplus size={32} />, color: 'cyber-magenta' },
         { name: 'Linux', icon: <SiLinux size={32} />, color: 'cyber-green' },
         { name: 'Computer Vision', icon: <FaEye size={32} />, color: 'cyber-purple' },
-        { name: 'Machine Learning', icon: <FaBrain size={32} />, color: 'cyber-red' },
         { name: 'MS Excel', icon: <FileCode size={32} />, color: 'cyber-blue' },
         { name: 'FIGMA', icon: <SiFigma size={32} />, color: 'cyber-magenta' }
       ]

@@ -44,7 +44,7 @@ const Hero: React.FC = () => {
         >
           <h2 className="font-mono text-cyber-magenta mb-2">
             <span className="inline-block border border-cyber-magenta px-3 md:px-4 py-1 glitch-text-subtle text-sm md:text-base">
-              SOFTWARE ENGINEER | AI &amp; IoT
+              SOFTWARE ENGINEER | PYTHON | IoT &amp; SMART HOME
             </span>
           </h2>
 
