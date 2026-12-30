@@ -5,8 +5,6 @@ import {
   Phone, 
   MapPin, 
   Linkedin, 
-  Github, 
-  Twitter,
   Instagram,
   Send,
   AlertCircle

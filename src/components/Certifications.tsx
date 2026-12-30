@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, BookOpen, Globe, Cpu, Shield, Code, Trophy, Star, Medal, Target } from 'lucide-react';
+import { Award, BookOpen, Cpu, Shield, Code, Trophy, Star, Medal } from 'lucide-react';
 
 interface Certification {
   id: number;

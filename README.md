@@ -211,6 +211,8 @@ Remove-Item portfolio-v2.1.0.zip
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| [v2.1.0](https://github.com/loydlobo7/Website/releases/tag/v2.1.0) | 30 Dec 2026 | IoT and smart home focus; Embedded Engineer title; rule-based automation wording; Zigbee and Node-RED skills; latest CV; code clean-up (lint and type check pass, unused 3D code removed) |
+| [v2.0.2](https://github.com/loydlobo7/Website/releases/tag/v2.0.2) | 11 Dec 2026 | Home Assistant PR marked as merged; updated CV |
 | [v2.0.1](https://github.com/loydlobo7/Website/releases/tag/v2.0.1) | 10 Dec 2026 | CASABOT logo in the experience section |
 | [v2.0.0](https://github.com/loydlobo7/Website/releases/tag/v2.0.0) | 10 Dec 2026 | Software engineer focus; CASABOT experience; open source projects (HeadCount, Home Assistant PR); AI, cloud and networking skills; new photo; CV hosted on the site |
 
@@ -220,3 +222,9 @@ Remove-Item portfolio-v2.1.0.zip
 - LinkedIn: [linkedin.com/in/loydlobo](https://www.linkedin.com/in/loydlobo/)
 - GitHub: [github.com/loydlobo7](https://github.com/loydlobo7)
 - YouTube: [@BuiltByLoyd](https://www.youtube.com/@BuiltByLoyd)
+
+## Licence
+
+Copyright (c) 2026 Loyd Lobo. All rights reserved.
+
+The source is public so you can see how the site is built. It is not open source: please do not copy, reuse or redeploy the code, design, text or images without written permission. See [LICENSE](LICENSE).

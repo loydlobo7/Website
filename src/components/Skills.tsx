@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, PenTool, Bluetooth, Wifi, Zap, Code, Server, Smartphone, Radio, Gauge, Shield, Wrench, Monitor, Microwave as Microchip, CircuitBoard, Layers, Terminal, Gamepad2, Database, FileCode, Settings, Cog, HardDrive, Activity, Brain, Eye, BarChart3 } from 'lucide-react';
+import { PenTool, Wifi, Zap, Server, Smartphone, Radio, Gauge, Shield, Wrench, Layers, Terminal, Database, FileCode, Settings, Cog, Activity, Brain, Eye, BarChart3 } from 'lucide-react';
 import { 
   SiAltiumdesigner, 
   SiArduino, 
@@ -31,8 +31,7 @@ import {
   FaWifi, 
   FaBluetooth, 
   FaCode, 
-  FaEye, 
-  FaChartBar 
+  FaEye 
 } from 'react-icons/fa';
 import { 
   TbCircuitResistor, 

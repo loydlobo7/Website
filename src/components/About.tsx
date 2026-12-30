@@ -11,7 +11,6 @@ const About: React.FC = () => {
   });
   
   const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
     <section id="about" ref={sectionRef} className="py-12 md:py-20 relative overflow-hidden">

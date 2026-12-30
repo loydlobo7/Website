@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Users, Lightbulb, BookOpen } from 'lucide-react';
+import { Lightbulb, BookOpen } from 'lucide-react';
 
 interface VolunteerWork {
   id: number;
